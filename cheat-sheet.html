@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPH HIA Cheat Sheet — Portland Prenatal Care &amp; Jan 2027 Open Card</title>
+  <style>
+    :root { --ink: #1C2623; --muted: #50605B; --primary: #144536; --accent: #B34830; --border: #CFC8BA; --soft: #F4F1EA; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); line-height: 1.45; font-size: 13px; background: #FAF8F4; }
+    .page { max-width: 960px; margin: 1.25rem auto; background: #FFFFFF; padding: 1.4rem 1.6rem; border: 1px solid var(--border); }
+    .top-actions { max-width: 960px; margin: 0.75rem auto 0; display: flex; justify-content: space-between; align-items: center; padding: 0 0.25rem; }
+    .btn { padding: 0.45rem 0.85rem; border-radius: 6px; border: 1px solid var(--primary); background: var(--primary); color: #FFF; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 12.5px; }
+    .btn-alt { background: #FFF; color: var(--primary); }
+    h1 { font-family: Georgia, serif; font-size: 18px; color: var(--primary); margin: 0 0 0.2rem; }
+    h2 { font-family: Georgia, serif; font-size: 13.5px; color: var(--primary); border-bottom: 1.5px solid var(--primary); padding-bottom: 0.15rem; margin: 0.9rem 0 0.45rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    .box { border: 1px solid var(--border); background: var(--soft); padding: 0.65rem 0.75rem; border-radius: 5px; }
+    ul { margin: 0.25rem 0; padding-left: 1.15rem; }
+    li { margin-bottom: 0.22rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 0.35rem; }
+    th, td { border: 1px solid var(--border); padding: 0.35rem 0.45rem; text-align: left; vertical-align: top; }
+    th { background: var(--soft); }
+    @media print {
+      body { background: #FFF; font-size: 11px; }
+      .top-actions { display: none; }
+      .page { border: none; margin: 0; padding: 0.35in; max-width: 100%; }
+      .box { break-inside: avoid; }
+    }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="top-actions">
+    <a class="btn btn-alt" href="../index.html">← Back to Studio Dashboard</a>
+    <button class="btn" onclick="window.print()">🖨 Print / Save as PDF</button>
+  </div>
+
+  <main class="page">
+    <header style="border-bottom:2px solid var(--primary); padding-bottom:0.45rem;">
+      <h1>MPH HIA Quick Reference — Prenatal Care Access &amp; Oregon Jan 1, 2027 Open Card</h1>
+      <div style="color:var(--muted); font-size:12px;">Pace University MPH · Surveillance: Multnomah County Residence (OR descriptive benchmark; City of Portland labeled separately)</div>
+    </header>
+
+    <div class="grid-2">
+      <div>
+        <h2>1. Outcome, Exposure &amp; Geography Rules</h2>
+        <div class="box">
+          <ul>
+            <li><strong>Primary Outcome:</strong> <code>1</code> = Months 1–3; <code>0</code> = Month 4+ OR No Prenatal Care (<strong>no care included in known-timing denominator</strong>). Missing/unknown timing separated &amp; audited.</li>
+            <li><strong>Keep Distinct:</strong> Kotelchuck APNCU &amp; HP2030 MICH-08 (80.5% target; 75.0% in 2024) track initiation + visit count, not initiation alone.</li>
+            <li><strong>Exposure Alignment:</strong> Early-pregnancy/pre-pregnancy coverage precedes visit window. <strong>Never substitute delivery payer</strong>.</li>
+            <li><strong>Constructs:</strong> Distinguish nativity, legal status, and direct income vs. SES proxies.</li>
+            <li><strong>Data Limits:</strong> Individual PRAMS/claims access is <em>unconfirmed</em>; simulated R results = <em>training only</em>.</li>
+          </ul>
+        </div>
+
+        <h2>2. Estimands &amp; Causal Inference (RStudio)</h2>
+        <div class="box">
+          <ul>
+            <li><strong>OR vs. PR:</strong> Different estimands (<code>glm(..., binomial)</code> vs. modified Poisson <code>sandwich::vcovHC</code>). For a comparable common binary outcome (~75%+), <strong>OR is generally farther from 1.0 than PR</strong> (Barros &amp; Hirakata, 2003). Report adjusted predicted probabilities.</li>
+            <li><strong>Confounders vs. Mediators:</strong> Adjust for pre-exposure confounders for total association. Do <strong>not</strong> interpret a mediator-adjusted coefficient as a causal direct effect (requires unverified no-unmeasured-confounding assumptions).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <h2>3. Verified Jan 1, 2027 OHA Policy Facts</h2>
+        <div class="box">
+          <ul>
+            <li><strong>Open Card Transition (<code>HR1-FAQ.pdf#page=29</code>):</strong> Jan 1, 2027 moves Healthier Oregon members <em>not already on Open Card</em> from CCOs to OHP Open Card (FFS). <strong>Covered benefits continue; providers may change.</strong></li>
+            <li><strong>Existing OHA Supports:</strong> OAR 410-141-3850 CCO Tier-2 warm handoffs to Acentra Health; NEMT 90-day advance &amp; brokerage handoffs; OAR 410-120-0001 interpreters; <code>800-562-4620</code>; <code>OHPOpenCard.org</code>.</li>
+            <li><strong>Work Rules (<code>Federal-Changes.aspx</code>):</strong> Start Jan 1, 2027 <em>phased by application/renewal dates</em> (extending into 2028); <strong>pregnant people exempt</strong>.</li>
+            <li><strong>Retroactive Coverage:</strong> Shortens Jan 1, 2027 to <strong>1 mo</strong> (non-exempt adults 19–64) and <strong>up to 2 mos</strong> (pregnant, children, &gt;65, disability).</li>
+          </ul>
+        </div>
+
+        <h2>4. Verified Baselines &amp; Core Citations</h2>
+        <div class="box">
+          <ul>
+            <li><strong>U.S. 2024 (doi:10.15620/cdc/174642):</strong> 1st-trimester care = <strong>75.5%</strong> (down from 78.3% in 2021); late/no = 7.3%.</li>
+            <li><strong>Oregon:</strong> 80.1% 1st-trimester (2024 TVIS); OHIS 2024: ~17% OHP members still delayed care.</li>
+            <li><strong>Multnomah:</strong> 78.3% 1st-trimester (2022 final OHA); 2023–24 local strata unverified.</li>
+            <li><strong>OR Evidence:</strong> Swartz et al. (2017) +7.2 visits, +28% adequate care; Daw et al. (2020) -10.1 pp churn.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h2>5. HIA 6 Stages, 7 Criteria &amp; Feasible Open Card M&amp;E</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>6 HIA Stages</th>
+          <th>7 Impact Criteria (Alt A vs. Alt B)</th>
+          <th>Feasible 2027–2029 Open Card M&amp;E Pathway</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. Screening<br/>2. Scoping<br/>3. Assessment<br/>4. Recommendations<br/>5. Reporting (1-p Brief + Tech App.)<br/>6. Monitoring &amp; Evaluation</td>
+          <td>Direction · Magnitude · Severity · Likelihood · Distribution (Equity) · Uncertainty · Feasibility<br/><em>(SOPHIA participation = proposed)</em></td>
+          <td>OHA CCO PPC excludes FFS deliveries (MY2025/2026 spec). Track Open Card via <strong>APAC–CHS Birth Certificate Linkage + REALD</strong>, <strong>MMIS/DSSURS FFS Core Set PPC</strong>, live clinic slot audits, &amp; Acentra/NEMT logs (DUA/capacity unconfirmed).</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

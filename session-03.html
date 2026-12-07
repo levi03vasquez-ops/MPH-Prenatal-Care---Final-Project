@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session 3 (90 Min): HIA Assessment, Policy Brief &amp; 2027–2029 Monitoring</title>
+  <style>
+    :root {
+      --bg: #FAF8F4; --surface: #FFFFFF; --surface-soft: #F3EFE7; --ink: #1D2724; --muted: #50605B;
+      --primary: #144536; --primary-tint: #E4EFEA; --accent: #B34830; --accent-tint: #FBECE8;
+      --warn: #8A5A00; --warn-tint: #FDF4DF; --ok: #165B33; --ok-tint: #E3F3EA; --border: #DDD6C8;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --radius: 10px;
+    }
+    body.bedtime-dark {
+      --bg: #171512; --surface: #221F1A; --surface-soft: #2C2721; --ink: #EFE7DA; --muted: #BFB4A3;
+      --primary: #7FC8A9; --primary-tint: #1E332A; --accent: #E28E72; --accent-tint: #3A231C;
+      --warn: #E5B95C; --warn-tint: #362B14; --ok: #78C991; --ok-tint: #1A3322; --border: #3E372E;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; transition: background 0.25s ease, color 0.25s ease; }
+    a { color: var(--primary); }
+    .topbar {
+      position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; font-size: 0.9rem; }
+    .btn {
+      font-family: var(--sans); font-size: 0.88rem; font-weight: 600; padding: 0.5rem 0.9rem; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+    body.bedtime-dark .btn-primary { color: #12211B; }
+    .btn-accent { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    body.bedtime-dark .btn-accent { color: #24120C; }
+
+    .wrap { max-width: 940px; margin: 0 auto; padding: 1.75rem 1.25rem 4.5rem; }
+    .kicker { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+    h1 { font-family: var(--serif); font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.22; color: var(--primary); margin: 0.35rem 0 0.75rem; }
+    h2 { font-family: var(--serif); font-size: 1.4rem; color: var(--primary); margin: 0 0 0.75rem; }
+    h3 { font-size: 1.08rem; margin: 1.25rem 0 0.5rem; }
+
+    .budget-box, section.module { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.45rem 1.6rem; margin-bottom: 1.75rem; }
+    .budget-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.55rem 1rem; margin-top: 0.75rem; font-size: 0.89rem; }
+    .budget-item { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border); padding-bottom: 0.25rem; }
+    .budget-time { font-weight: 700; color: var(--accent); }
+    .module-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; margin-bottom: 1rem; }
+    .time-pill { font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--primary-tint); color: var(--primary); }
+
+    .tag { display: inline-block; font-size: 0.71rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.16rem 0.5rem; border-radius: 4px; margin-right: 0.35rem; }
+    .tag-ev { background: var(--ok-tint); color: var(--ok); }
+    .tag-pred { background: var(--warn-tint); color: var(--warn); }
+    .tag-prop { background: var(--primary-tint); color: var(--primary); }
+    .tag-gap { background: var(--accent-tint); color: var(--accent); }
+
+    .callout { background: var(--surface-soft); border-left: 4px solid var(--primary); padding: 0.95rem 1.15rem; border-radius: 6px; margin: 1rem 0; font-size: 0.94rem; }
+    .callout.warn { border-left-color: var(--accent); background: var(--accent-tint); }
+    details.es-box { border: 1px solid var(--border); border-radius: 7px; padding: 0.65rem 1rem; margin: 1rem 0; background: var(--surface-soft); }
+    details.es-box summary { cursor: pointer; font-weight: 700; color: var(--primary); font-size: 0.92rem; }
+    details.es-box p { margin: 0.6rem 0 0.2rem; font-size: 0.93rem; }
+
+    table.data-tbl { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.86rem; }
+    table.data-tbl th, table.data-tbl td { border: 1px solid var(--border); padding: 0.55rem 0.6rem; text-align: left; vertical-align: top; }
+    table.data-tbl th { background: var(--surface-soft); }
+
+    .interactive-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 8px; padding: 1.15rem 1.25rem; margin: 1.25rem 0; }
+    .opt-btn {
+      display: block; width: 100%; text-align: left; margin: 0.45rem 0; padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--ink);
+      font-family: var(--sans); font-size: 0.91rem; cursor: pointer;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .feedback { margin-top: 0.75rem; padding: 0.8rem 0.95rem; border-radius: 6px; font-size: 0.9rem; display: none; }
+    .feedback.show { display: block; }
+    .feedback.good { background: var(--ok-tint); border-left: 4px solid var(--ok); }
+    .feedback.fix { background: var(--accent-tint); border-left: 4px solid var(--accent); }
+
+    select.mat-sel { padding: 0.35rem; border-radius: 5px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-size: 0.84rem; }
+    textarea.draft-area {
+      width: 100%; min-height: 110px; padding: 0.75rem; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 0.92rem; line-height: 1.5;
+    }
+    .done-check { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.75rem; font-size: 0.88rem; font-weight: 600; color: var(--primary); cursor: pointer; }
+
+    section.bedtime-zone { border: 2px solid var(--accent); background: var(--surface); border-radius: var(--radius); padding: 1.6rem; margin-top: 2rem; }
+    .flashcard {
+      border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-soft);
+      padding: 1.35rem; min-height: 170px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+    }
+    .fc-side-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+    .fc-body { font-size: 1.02rem; margin: 0.75rem 0; }
+    .fc-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; margin-top: 0.75rem; }
+    .quiz-q { border-top: 1px solid var(--border); padding: 1rem 0; }
+    .quiz-q:first-of-type { border-top: none; }
+    @media (max-width: 680px) { section.module, section.bedtime-zone { padding: 1.15rem; } }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Session navigation">
+    <div class="topbar-left">
+      <a class="btn" href="../index.html">← Dashboard</a>
+      <strong>Session 03 of 03</strong>
+      <span id="core-progress-pill" style="font-size:0.84rem; color:var(--muted);">0 / 5 core blocks checked</span>
+    </div>
+    <div class="topbar-right">
+      <a class="btn" href="../reference/cheat-sheet.html">Print Cheat Sheet</a>
+      <button type="button" class="btn" id="toggle-bedtime-theme" aria-pressed="false">🌙 Warm Bedtime Mode</button>
+      <a class="btn btn-accent" href="#bedtime-retrieval">Skip to Bedtime Retrieval (15m)</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header>
+      <div class="kicker">MPH Self-Study Studio · Session 3 (Planned: 90 Min · Cumulative 270 Min)</div>
+      <h1>HIA Assessment, Policy Alternatives, One-Page Brief &amp; 2027–2029 Monitoring</h1>
+      <p style="color:var(--muted); margin-top:0.4rem;">
+        Synthesize baseline evidence, audit OHA's existing Jan 2027 transition supports before recommending additions, score Routine vs. Enhanced implementation across all 7 HIA criteria, and build your OHA/Multnomah Executive Brief and feasible Open Card M&amp;E framework.
+      </p>
+    </header>
+
+    <section class="budget-box" aria-label="Session 3 planned time budget">
+      <strong>Strict 90-Minute Planned Budget (Final 90 of 270 Total Minutes)</strong>
+      <div class="budget-grid">
+        <div class="budget-item"><span>1. Existing OHA Support Audit &amp; HR1 Timing</span><span class="budget-time">15 min</span></div>
+        <div class="budget-item"><span>2. 7-Criteria HIA Assessment Matrix</span><span class="budget-time">15 min</span></div>
+        <div class="budget-item"><span>3. Incremental Recommendations (Alt B)</span><span class="budget-time">15 min</span></div>
+        <div class="budget-item"><span>4. 1-Page Executive Brief + Tech Appendix</span><span class="budget-time">15 min</span></div>
+        <div class="budget-item"><span>5. 2027–2029 Open Card M&amp;E Table</span><span class="budget-time">15 min</span></div>
+        <div class="budget-item"><span>6. Cumulative Bedtime Retrieval &amp; Teach-Back</span><span class="budget-time">15 min</span></div>
+      </div>
+    </section>
+
+    <!-- BLOCK 1 -->
+    <section class="module" id="block-1">
+      <div class="module-head">
+        <h2>1. Audit Existing OHA Transition Supports Before Defining Additions</h2>
+        <span class="time-pill">15 Minutes</span>
+      </div>
+
+      <p>
+        <span class="tag tag-ev">Established Evidence (OHA, Sept.–Nov. 2026)</span>
+        A credible policy brief never recommends interventions an agency already operates. Before defining <strong>Alternative B (Enhanced Safeguards)</strong>, audit what OHA already put in place for the January 1, 2027 shift of <strong>Healthier Oregon members not already on Open Card</strong> (`HR1-FAQ.pdf#page=29`; `Federal-Changes.aspx`):
+      </p>
+
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th>Policy Domain</th>
+            <th>What Routine Implementation (Alt A) Already Includes</th>
+            <th>Verified Residual Prenatal Gap in Multnomah County</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Coverage &amp; Provider Network</strong><br/>(`HR1-FAQ.pdf#page=29`)</td>
+            <td>Covered OHP benefits and interpreter access remain intact. Members receive October 2026 notices instructing them to ask providers if they accept Open Card, use `OHPOpenCard.org`, or call `800-562-4620` after Jan 1, 2027.</td>
+            <td><span class="tag tag-pred">Preliminary Prediction</span> Directory listing does not verify real-time OB appointment capacity or prevent clinics from declining new FFS patients; passive member navigation places heavy burden on LEP/unhoused patients.</td>
+          </tr>
+          <tr>
+            <td><strong>Care Coordination &amp; NEMT</strong><br/>(OAR 410-141-3850)</td>
+            <td>CCOs must flag a Tier-2 "priority population" for warm handoffs to <strong>Acentra Health</strong> (Open Card Care Coordination) / CareOregon Tribal Care Coordination; NEMT retains 90-day advance scheduling + brokerage warm handoffs.</td>
+            <td><span class="tag tag-pred">Preliminary Prediction</span> Pre-transition CCO "priority" lists risk missing <strong>newly pregnant or early-1st-trimester</strong> individuals who have not yet notified OHA/CCOs of pregnancy before Jan 1, 2027; CCO-only flex funds do not transfer.</td>
+          </tr>
+          <tr>
+            <td><strong>Work Rules &amp; Retro Coverage</strong><br/>(`Federal-Changes.aspx`)</td>
+            <td>Work/activity rules start Jan 1, 2027 <strong>phased by application/renewal dates</strong> (extending into 2028 for some members) and <strong>exempt pregnant people</strong>. Retroactive coverage shrinks Jan 1, 2027 to 1 mo (non-exempt adults 19–64) and up to 2 mos (pregnant people).</td>
+            <td><span class="tag tag-pred">Preliminary Prediction</span> Shorter retro window reduces payment safety net for delayed enrollment; public confusion over work-rule notices can create pre-pregnancy chilling effects even among exempt pregnant enrollees.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="interactive-box">
+        <h4>Socratic Checkpoint 1 — Distinguishing Policy Timelines</h4>
+        <p>Your policy brief compares Healthier Oregon's Open Card transition with HR1 work/activity requirements. Which phrasing passes an OHA legal/policy review?</p>
+        <button type="button" class="opt-btn" onclick="gradeMC('fb1', false, 'Incorrect on two counts: pregnant people are exempt from work rules, and work-rule enforcement phases in across 2027–2028 by application/renewal dates rather than hitting every member on Jan 1.')">A) On Jan 1, 2027, all Healthier Oregon pregnant enrollees must complete 80 hours/month of work or lose prenatal coverage.</button>
+        <button type="button" class="opt-btn" onclick="gradeMC('fb1', true, 'Exact precision! The CCO-to-Open-Card shift occurs Jan 1, 2027 for Healthier Oregon members not already on Open Card (covered benefits stay intact, providers may change), whereas work/activity rules phase in by application/renewal dates across 2027–2028 and exempt pregnant people—posing indirect confusion/pre-pregnancy churn risks rather than direct pregnancy termination.')">B) Healthier Oregon members not already on Open Card transition to FFS on Jan 1, 2027 (benefits stay intact; providers may change), whereas work/activity rules phase in across 2027–2028 by application/renewal date and exempt pregnant enrollees.</button>
+        <div class="feedback" id="fb1"></div>
+      </div>
+
+      <label class="done-check"><input type="checkbox" class="core-check" data-block="1" /> Mark Block 1 complete (15 min)</label>
+    </section>
+
+    <!-- BLOCK 2 -->
+    <section class="module" id="block-2">
+      <div class="module-head">
+        <h2>2. 7-Criteria HIA Assessment Matrix: Routine (Alt A) vs. Enhanced (Alt B)</h2>
+        <span class="time-pill">15 Minutes</span>
+      </div>
+
+      <p>
+        Consistent with HIA best practice, evaluate both alternatives across all <strong>seven required assessment dimensions</strong>. Compare the benchmark ratings below and test your own judgment on the two uncertain rows:
+      </p>
+
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th>HIA Criterion</th>
+            <th>Alternative A: Routine Implementation</th>
+            <th>Alternative B: Enhanced Prenatal Safeguards</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Direction</strong></td>
+            <td><strong>Mixed / Adverse</strong> for disrupted CCO OB continuity; neutral on statutory benefits.</td>
+            <td><strong>Protective / Beneficial</strong> — buffers network disruption &amp; addresses non-insurance SDOH barriers.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Magnitude</strong></td>
+            <td><strong>Moderate</strong> disruption concentrated among active/early pregnancies on Healthier Oregon CCOs (~97k+5–7k statewide; Multnomah share unverified).</td>
+            <td><strong>Moderate-to-High</strong> relative improvement in timely 1st-trimester linkage among navigated immigrant/LEP patients.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Severity</strong></td>
+            <td><strong>Moderate-to-High</strong> — delayed 1st-trimester entry narrows gestational screening, interpreter continuity, and complication prevention (note: Swartz et al., 2019 showed utilization gains without clear SMM change).</td>
+            <td><strong>Preventive</strong> — reduces missed first-trimester care windows (shortened 2-mo retro period makes early linkage higher stakes).</td>
+          </tr>
+          <tr>
+            <td><strong>4. Likelihood</strong></td>
+            <td><strong>Likely</strong> for provider/clinic confusion during Q1–Q2 2027 without live OB slot verification.</td>
+            <td><strong>Likely to Very Likely</strong> to reduce navigation delays *if* funded and staffed via FQHCs/CHWs.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Distribution (Equity)</strong></td>
+            <td><strong>Inequitable</strong> — disproportionately burdens LEP, East Portland/Gresham-Troutdale residents (ACS 19.6%/17.2% foreign-born), and patients lacking paid leave or digital literacy.</td>
+            <td><strong>Equity-Advancing</strong> — concentrates CHWs, language-concordant scheduling, and warm referrals in East Multnomah &amp; safety-net clinics.</td>
+          </tr>
+          <tr>
+            <td><strong>6. Uncertainty</strong></td>
+            <td><strong>Moderate-to-High</strong> — exact Multnomah prenatal OB Open Card acceptance rates and individual PRAMS strata are not yet confirmed.</td>
+            <td><strong>Moderate</strong> — depends on OHA/County budget capacity, clinic FFS participation, and whether community co-design validates uptake.</td>
+          </tr>
+          <tr>
+            <td><strong>7. Feasibility</strong></td>
+            <td><strong>High</strong> (default statutory baseline; lowest short-term administrative cost).</td>
+            <td><strong>Moderate</strong> — operationally feasible by augmenting OAR 410-141-3850 &amp; Acentra/FQHC workflows, but requires dedicated CHW/County resources.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <details class="es-box">
+        <summary>Español: Clave Conceptual — Los 7 Criterios de Evaluación de Impacto en HIA</summary>
+        <p>
+          Una HIA rigurosa no solo dice si una política es “buena o mala”. Evalúa siete dimensiones explícitas: <strong>Dirección</strong> (favorable/adversa), <strong>Magnitud</strong> (cuánto cambia), <strong>Severidad</strong> (gravedad clínica/social del daño o beneficio), <strong>Probabilidad</strong> (qué tan factible es que ocurra), <strong>Distribución</strong> (equidad entre grupos vulnerables), <strong>Incertidumbre</strong> (qué datos faltan) y <strong>Viabilidad</strong> (recursos legales, financieros y operativos). Evaluar <em>Incertidumbre</em> y <em>Viabilidad</em> protege tu informe frente a críticas de OHA.
+        </p>
+      </details>
+
+      <label class="done-check"><input type="checkbox" class="core-check" data-block="2" /> Mark Block 2 complete (15 min)</label>
+    </section>
+
+    <!-- BLOCK 3 -->
+    <section class="module" id="block-3">
+      <div class="module-head">
+        <h2>3. Incremental Recommendations (Alt B) &amp; Proposed Stakeholder Engagement</h2>
+        <span class="time-pill">15 Minutes</span>
+      </div>
+
+      <p>
+        <span class="tag tag-prop">Proposed Recommendations (Non-Duplicative)</span>
+        Because OHA already requires Acentra Health warm handoffs for Tier-2 priority populations and NEMT brokerage handoffs under OAR 410-141-3850, your <strong>Alternative B</strong> focuses strictly on five <strong>incremental safeguards</strong>:
+      </p>
+      <ol>
+        <li><strong>Pregnancy-Specific "Undisclosed/Early-Care" Trigger (OHA + Multnomah WIC/FQHCs):</strong> Extend transition outreach beyond CCO Tier-2 chronic lists via WIC, FQHCs, and community pregnancy testing sites so early-pregnancy Healthier Oregon members receive immediate Open Card clinic matching—explicitly clarifying pregnancy exemption from 2027–2028 work rules.</li>
+        <li><strong>Live Open Card OB Capacity Verification (Multnomah County + Acentra Health):</strong> Audit which Multnomah County OB/midwifery clinics are actively accepting <em>new</em> Open Card FFS patients (not merely listed on <code>OHPOpenCard.org</code>) and publish wait-time flags quarterly.</li>
+        <li><strong>Targeted CHW &amp; Doula Navigation in East Multnomah (Proposed CBO Co-Design):</strong> Deploy bilingual CHWs/doulas (Spanish, Vietnamese, Mam, Russian/Slavic) in high-foreign-born areas (e.g., East Portland / Gresham-Troutdale PUMAs) to replace lost CCO flex-fund touchpoints with warm referrals.</li>
+        <li><strong>Continuity-of-Care Bridge Protocol:</strong> Establish 90-day transition billing/referral protections for pregnant enrollees in mid-care whose CCO prenatal clinic is not yet enrolled in Open Card FFS.</li>
+        <li><strong>Proposed Participatory Validation (SOPHIA MEPS Remedy):</strong> Convene a compensated Multnomah Perinatal Open Card Advisory Table (immigrant-led CBOs, doulas, FQHCs, Health Share) prior to Q2 2027 rollout—explicitly labeled <em>proposed</em> in this desktop HIA.</li>
+      </ol>
+
+      <label class="done-check"><input type="checkbox" class="core-check" data-block="3" /> Mark Block 3 complete (15 min)</label>
+    </section>
+
+    <!-- BLOCK 4 -->
+    <section class="module" id="block-4">
+      <div class="module-head">
+        <h2>4. Reporting Architecture: 1-Page OHA/County Policy Brief + Technical Appendix</h2>
+        <span class="time-pill">15 Minutes</span>
+      </div>
+
+      <p>
+        Decision-makers at OHA and Multnomah County Health Department read a <strong>one-page Executive Policy Brief</strong> first; methodological rigor lives in a structured <strong>Technical Appendix</strong>:
+      </p>
+      <div class="callout">
+        <strong>1-Page Executive Brief Blueprint (~425–475 words):</strong>
+        (1) <em>Decision Hook</em> (Jan 1, 2027 Open Card transition for Healthier Oregon members not already on Open Card + 2024 U.S. decline to 75.5%, doi:10.15620/cdc/174642);
+        (2) <em>Why Coverage Alone Is Insufficient</em> (Oregon OHIS 2024: ~17% of OHP members still delayed care + Swartz et al. 2017/Daw et al. 2020 continuity evidence);
+        (3) <em>Routine vs. Enhanced 7-Criteria Verdict</em> (2-sentence equity &amp; feasibility summary);
+        (4) <em>3 Actionable Additions</em> (extending beyond OAR 410-141-3850 baselines);
+        (5) <em>Proposed Stakeholder Validation &amp; Open Card M&amp;E Ask</em>.
+      </div>
+
+      <div class="interactive-box">
+        <h4>Drafting Drill — Write Your 1-Page Policy Brief Opening &amp; Verdict (Saved Locally)</h4>
+        <textarea class="draft-area" id="s3-brief" placeholder="Draft your opening problem statement + 7-criteria verdict for OHA &amp; Multnomah County here. Remember: avoid unverified local percentages, label simulated R results as training-only if mentioned at all, and state clearly that stakeholder participation is proposed..."></textarea>
+        <div style="margin-top:0.6rem; display:flex; gap:0.6rem; align-items:center;">
+          <button type="button" class="btn btn-primary" onclick="saveBrief()">Save Draft Locally</button>
+          <span id="brief-status" style="font-size:0.85rem; color:var(--ok);"></span>
+        </div>
+      </div>
+
+      <label class="done-check"><input type="checkbox" class="core-check" data-block="4" /> Mark Block 4 complete (15 min)</label>
+    </section>
+
+    <!-- BLOCK 5 -->
+    <section class="module" id="block-5">
+      <div class="module-head">
+        <h2>5. 2027–2029 Monitoring &amp; Evaluation Table (Feasible Open Card Pathway)</h2>
+        <span class="time-pill">15 Minutes</span>
+      </div>
+
+      <p>
+        <span class="tag tag-ev">Verified Specification</span>
+        Because OHA's CCO Prenatal &amp; Postpartum Care specification (PPC, CMIT #581 / NQF 1517) explicitly notes that CCO sampling includes <em>only CCO-paid live-birth deliveries</em> (excluding FFS deliveries), 2027–2029 surveillance cannot rely on CCO incentive dashboards alone. Below is a feasible Open Card monitoring matrix using existing OHA statutory systems (MMIS/DSSURS, APAC–CHS Birth Certificate Linkage, REALD, and OAR 410-141-3850 transition logs):
+      </p>
+
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th>Indicator (2027–2029)</th>
+            <th>Numerator &amp; Denominator (Exact)</th>
+            <th>Data Source &amp; Feasible Pathway</th>
+            <th>Owners &amp; Equity Strata</th>
+            <th>Verification / Availability</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Open Card 1st-Trimester Initiation Rate</strong> *(Outcome)*</td>
+            <td><strong>Num:</strong> Live births to Multnomah residents on Healthier Oregon/Open Card in months 1–3 with care initiated in months 1–3.<br/><strong>Den:</strong> All Multnomah live births on Open Card in months 1–3 with known timing (includes no care; unknown audited separately).</td>
+            <td><strong>OHA APAC + CHS Birth Certificate Linkage</strong> (links OHP enrollment dates to birth-certificate OE initiation month; avoids delivery-payer trap).</td>
+            <td><strong>Owners:</strong> OHA Office of Health Analytics + CHS + Multnomah Epi.<br/><strong>Strata:</strong> REALD race/ethnicity, preferred language, nativity proxy, East vs. West Multnomah tract.</td>
+            <td><span class="tag tag-gap">Availability Unconfirmed</span> Program linkage exists; 2027 FFS cohort run &amp; DUA timeline require OHA confirmation.</td>
+          </tr>
+          <tr>
+            <td><strong>2. FFS Timely Prenatal Care (HEDIS PPC-Pre Equivalent)</strong> *(Outcome/Quality)*</td>
+            <td><strong>Num:</strong> Open Card FFS deliveries receiving a prenatal visit in trimester 1 or within 42 days of Open Card enrollment.<br/><strong>Den:</strong> All continuous/transitioned Open Card FFS live-birth deliveries (Oct 8–Oct 7 MY; hospice excluded).</td>
+            <td><strong>OHA MMIS/DSSURS FFS Claims</strong> + CMS Core Set hybrid/administrative logic (fills CCO PPC exclusion gap).</td>
+            <td><strong>Owners:</strong> OHA Medicaid Quality &amp; Health Analytics.<br/><strong>Strata:</strong> Age, REALD language, Multnomah vs. rest-of-state.</td>
+            <td><span class="tag tag-gap">Requires Verification</span> Confirm whether OHA already calculates internal FFS PPC-Pre via Core Set reporting.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Live Open Card OB Capacity &amp; Wait Time</strong> *(Process/Access)*</td>
+            <td><strong>Num:</strong> Multnomah OB/midwifery clinics verified accepting new Open Card pregnant patients within ≤14 days.<br/><strong>Den:</strong> Total OB/midwifery clinics listed on <code>OHPOpenCard.org</code> in Multnomah County.</td>
+            <td>Quarterly secret-shopper / clinic attestation audit paired with Acentra Health provider logs.</td>
+            <td><strong>Owners:</strong> Multnomah County Health Dept + Acentra Health.<br/><strong>Strata:</strong> Sub-county geography (East Portland vs. West/Central), interpreter capability.</td>
+            <td><span class="tag tag-prop">Proposed Mechanism</span> New local audit proposed under Alternative B.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Transition Warm-Handoff &amp; NEMT Completion</strong> *(Process)*</td>
+            <td><strong>Num:</strong> Pregnant Healthier Oregon transitioners with documented Acentra care-coordination contact or NEMT warm handoff within 14 days of referral.<br/><strong>Den:</strong> All pregnant enrollees flagged via CCO Tier-2 or WIC/FQHC trigger.</td>
+            <td>OAR 410-141-3850 Tier-2 tracking + Acentra Health / NEMT brokerage logs + proposed FQHC referral tracker.</td>
+            <td><strong>Owners:</strong> OHA FFS Operations, Health Share, Acentra Health, FQHCs.<br/><strong>Strata:</strong> Language needed, housing instability flag.</td>
+            <td><span class="tag tag-ev">Baseline Logs Exist</span> Extending trigger to WIC/FQHC early pregnancies is proposed.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <label class="done-check"><input type="checkbox" class="core-check" data-block="5" /> Mark Block 5 complete (15 min)</label>
+    </section>
+
+    <!-- BLOCK 6: CUMULATIVE BEFORE-BEDTIME RETRIEVAL -->
+    <section class="bedtime-zone" id="bedtime-retrieval">
+      <div class="module-head">
+        <div>
+          <div class="kicker">Mandatory Sleep-Consolidation Module · 15 Minutes</div>
+          <h2 style="margin:0.2rem 0 0;">Cumulative Before-Bedtime Retrieval &amp; Teach-Back</h2>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" class="btn" id="toggle-bedtime-theme-2">🌙 Toggle Warm Dark Mode</button>
+          <button type="button" class="btn btn-primary" onclick="exportAnkiCSV()">⬇ Export Anki .CSV (8 Cards)</button>
+        </div>
+      </div>
+
+      <p style="font-size:0.93rem; color:var(--muted);">
+        Cumulative across Sessions 1, 2, and 3—testing policy accuracy, estimand interpretation, HIA assessment criteria, and Open Card monitoring.
+      </p>
+
+      <h3>Part A — Cumulative Flashcards (8 Cards Across Sessions 1–3)</h3>
+      <div style="margin:1rem 0;">
+        <div class="flashcard" id="flashcard-box" tabindex="0" role="button" aria-label="Click to flip flashcard" onclick="flipCard()">
+          <div>
+            <div class="fc-side-label" id="fc-side">Card 1 of 8</div>
+            <div class="fc-body" id="fc-text">Loading...</div>
+          </div>
+          <div style="font-size:0.82rem; color:var(--muted);" id="fc-hint">Tap card to reveal answer</div>
+        </div>
+        <div class="fc-controls">
+          <div>
+            <button type="button" class="btn" onclick="prevCard()">← Prev</button>
+            <button type="button" class="btn" onclick="nextCard()">Next →</button>
+          </div>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <button type="button" class="btn" onclick="rateCard('Got it')">✅ Got it</button>
+            <button type="button" class="btn" onclick="rateCard('Shaky')">🟡 Shaky</button>
+            <button type="button" class="btn" onclick="rateCard('Missed')">🔴 Missed</button>
+          </div>
+        </div>
+        <div id="fc-rating-status" style="font-size:0.84rem; color:var(--muted); margin-top:0.45rem;"></div>
+      </div>
+
+      <h3>Part B — Cumulative Quiz, Policy Simulation &amp; Teach-Back</h3>
+
+      <div class="quiz-q">
+        <p><strong>Q1 [Spaced S1 + S3 Policy Precision]:</strong> Who moves to OHP Open Card on January 1, 2027 per <code>HR1-FAQ.pdf#page=29</code>, and how do HR1 work/activity rules differ in timing?</p>
+        <button type="button" class="opt-btn" onclick="recordQuiz(1, true, 'Correct! Healthier Oregon members NOT already on Open Card move on Jan 1, 2027 (benefits stay intact; providers may change). Work/activity rules formally begin Jan 1, 2027 but phase in by application/renewal date into 2028 and exempt pregnant people.')">A) Healthier Oregon members not already on Open Card move Jan 1, 2027 (benefits continue; providers may change), while work rules phase in by application/renewal date into 2028 and exempt pregnant people.</button>
+        <button type="button" class="opt-btn" onclick="recordQuiz(1, false, 'Incorrect—check HR1-FAQ.pdf#page=29 and Federal-Changes.aspx: existing Open Card Healthier Oregon members do not switch, and pregnant people are exempt from work rules.')">B) All OHP members nationwide move to Open Card on Jan 1, 2027 and pregnant enrollees lose their exemption.</button>
+        <div class="feedback" id="qfb-1"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p><strong>Q2 [Spaced S2 Estimands &amp; Coding]:</strong> Why must we include <em>no prenatal care</em> inside the known-timing denominator (coding <code>0 = Month 4+ or No Care</code>), and why are OR and PR different estimands?</p>
+        <button type="button" class="opt-btn" onclick="recordQuiz(2, true, 'Correct! Excluding no-care births would artificially inflate early-care percentages; unknown/missing timing is separated for missingness audit. Meanwhile, OR (odds ratio) and PR (probability ratio) are distinct estimands—OR is generally farther from 1.0 for a common binary outcome like 75–80% initiation.')">A) Excluding no-care births would bias initiation upward (only unknown timing is excluded/audited separately); OR and PR estimate odds vs. probability ratios, with OR generally farther from 1.0 when the outcome is common.</button>
+        <button type="button" class="opt-btn" onclick="recordQuiz(2, false, 'Incorrect—no prenatal care is known zero-care timing and belongs in the 0 denominator.')">B) No prenatal care is excluded as missing data, and OR equals PR whenever sample size exceeds 1,000.</button>
+        <div class="feedback" id="qfb-2"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p><strong>Q3 [Session 3 Causal Interpretation]:</strong> In a multivariable model, adding a downstream mediator (clinic wait barrier) shifts the insurance coefficient toward the null. Why is it invalid to claim that the remaining coefficient is a clean "causal direct effect"?</p>
+        <button type="button" class="opt-btn" onclick="recordQuiz(3, true, 'Correct! Estimating a causal direct effect requires strong sequential-ignorability assumptions—specifically no unmeasured confounding between the mediator and outcome, and no exposure-induced mediator–outcome confounders—which observational survey/claims models rarely satisfy.')">A) Because causal direct-effect identification requires no unmeasured mediator–outcome confounding and no exposure-induced confounders; standard regression adjustment can introduce collider bias.</button>
+        <button type="button" class="opt-btn" onclick="recordQuiz(3, false, 'Incorrect—the issue is unmeasured mediator–outcome confounding / sequential ignorability, not statistical software limits.')">B) Because R cannot calculate standard errors when three variables are in glm().</button>
+        <div class="feedback" id="qfb-3"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p><strong>Q4 [Session 3 M&amp;E Pathway]:</strong> Which data pathway provides the most feasible statutory mechanism for OHA to track Multnomah County Open Card 1st-trimester initiation in 2027–2029 without relying on delivery payer alone?</p>
+        <button type="button" class="opt-btn" onclick="recordQuiz(4, true, 'Correct! Linking OHA APAC / MMIS enrollment windows to CHS birth certificates (with REALD equity strata)—paired with MMIS/DSSURS FFS PPC Core Set reporting—aligns early-pregnancy Open Card exposure prior to birth.')">A) Linking OHA APAC / MMIS enrollment dates to CHS birth certificates (plus REALD equity strata), paired with MMIS/DSSURS FFS Core Set PPC reporting.</button>
+        <button type="button" class="opt-btn" onclick="recordQuiz(4, false, 'Incorrect—CCO PPC explicitly samples only CCO-paid deliveries, excluding FFS deliveries.')">B) Continuing to rely solely on CCO PPC incentive reports.</button>
+        <div class="feedback" id="qfb-4"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p><strong>Q5 [Teach-Back Defense — 3–4 Sentences]:</strong> Imagine a Pace faculty member asks: <em>“If OHA already mandates Acentra Health and NEMT warm handoffs under OAR 410-141-3850, why does your HIA still recommend Enhanced Alternative B?”</em> Deliver your concise, evidence-grounded teach-back response and note one remaining knowledge gap in your project.</p>
+        <textarea class="draft-area" id="q5-short" placeholder="Deliver your concise faculty defense here..."></textarea>
+        <div style="margin-top:0.55rem;">
+          <button type="button" class="btn btn-primary" onclick="checkShortQ5()">Reveal Benchmark &amp; Save</button>
+        </div>
+        <div class="feedback" id="qfb-5"></div>
+      </div>
+
+      <div style="margin-top:1.35rem; padding-top:1rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+        <div id="quiz-summary" style="font-weight:700; color:var(--primary);">Bedtime Quiz Score: 0 / 4 MCQs attempted</div>
+        <button type="button" class="btn btn-accent" onclick="completeSession3()">✓ Self-Log Session 3 Complete (270 / 270 Min)</button>
+      </div>
+      <div class="feedback" id="complete-fb"></div>
+    </section>
+
+    <section class="module" style="margin-top:1.75rem;">
+      <details>
+        <summary style="cursor:pointer; font-weight:700; font-size:1.05rem; color:var(--primary);">
+          Evidence &amp; Verification Audit Panel (Session 3 Sources in RESOURCES.md)
+        </summary>
+        <div style="margin-top:0.9rem; font-size:0.9rem;">
+          <ul>
+            <li><strong>2024 U.S. First-Trimester Prenatal Care = 75.5% (Osterman &amp; Martin, 2026):</strong> <code>VERIFIED</code> via <code>https://doi.org/10.15620/cdc/174642</code>.</li>
+            <li><strong>Jan 1, 2027 Healthier Oregon → Open Card ("not already on Open Card", benefits continue, providers may change):</strong> <code>VERIFIED</code> via <code>https://www.oregon.gov/oha/HSD/OHP/Documents/HR1-FAQ.pdf#page=29</code>.</li>
+            <li><strong>Work-rule phased enforcement &amp; pregnancy exemption; 1-mo / 2-mo retro coverage limits:</strong> <code>VERIFIED</code> via <code>https://www.oregon.gov/oha/HSD/OHP/Pages/Federal-Changes.aspx</code>.</li>
+            <li><strong>Existing OAR 410-141-3850 warm handoffs (Acentra Health / NEMT) &amp; CCO PPC FFS exclusion:</strong> <code>VERIFIED</code> via OHA 2025–2026 memos &amp; MY2025/2026 PPC specification sheets.</li>
+            <li><strong>APAC–CHS linkage &amp; REALD availability for 2027–2029 Open Card M&amp;E; individual PRAMS/claims access; Pace rubric extras:</strong> <code>UNCONFIRMED / REQUIRES VERIFICATION</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'mph_hia_studio_s3';
+    let state = { dark: false, coreChecked: [], briefDraft: '', q5Short: '', quizCorrect: {}, cardRatings: {}, completed: false };
+    try { state = Object.assign(state, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')); } catch (e) {}
+    function persist() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+    function applyTheme() {
+      document.body.classList.toggle('bedtime-dark', !!state.dark);
+      const b1 = document.getElementById('toggle-bedtime-theme');
+      const b2 = document.getElementById('toggle-bedtime-theme-2');
+      if (b1) { b1.setAttribute('aria-pressed', String(!!state.dark)); b1.textContent = state.dark ? '☀️ Editorial Light Mode' : '🌙 Warm Bedtime Mode'; }
+      if (b2) b2.textContent = state.dark ? '☀️ Editorial Light Mode' : '🌙 Toggle Warm Dark Mode';
+    }
+    function toggleDark() { state.dark = !state.dark; applyTheme(); persist(); }
+    document.getElementById('toggle-bedtime-theme').addEventListener('click', toggleDark);
+    document.getElementById('toggle-bedtime-theme-2').addEventListener('click', toggleDark);
+
+    function syncCoreChecks() {
+      document.querySelectorAll('.core-check').forEach(cb => {
+        const id = cb.getAttribute('data-block');
+        cb.checked = state.coreChecked.includes(id);
+        cb.addEventListener('change', () => {
+          if (cb.checked && !state.coreChecked.includes(id)) state.coreChecked.push(id);
+          if (!cb.checked) state.coreChecked = state.coreChecked.filter(x => x !== id);
+          document.getElementById('core-progress-pill').textContent = state.coreChecked.length + ' / 5 core blocks checked';
+          persist();
+        });
+      });
+      document.getElementById('core-progress-pill').textContent = state.coreChecked.length + ' / 5 core blocks checked';
+    }
+
+    function gradeMC(id, isCorrect, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.className = 'feedback show ' + (isCorrect ? 'good' : 'fix');
+    }
+
+    function saveBrief() {
+      state.briefDraft = document.getElementById('s3-brief').value;
+      persist();
+      document.getElementById('brief-status').textContent = 'Brief draft saved locally (' + state.briefDraft.trim().length + ' chars).';
+    }
+
+    const flashcards = [
+      { q: '[S1/S3 Policy] Which Healthier Oregon members move to Open Card on Jan 1, 2027 (HR1-FAQ.pdf#page=29)?', a: 'All Healthier Oregon members NOT already on Open Card. Covered benefits continue unchanged, but providers and care coordination may change.' },
+      { q: '[S1/S3 Policy] How do HR1 work/activity rules differ in timing and coverage from the Jan 1, 2027 Open Card shift?', a: 'Work rules start Jan 1, 2027 phased by application/renewal date (reaching some in 2028) and exempt pregnant people (Federal-Changes.aspx); retro coverage shortens Jan 1, 2027 to 1 mo (non-exempt adults) / up to 2 mos (pregnant).' },
+      { q: '[S1/S2 Coding] How is First-Trimester Initiation coded relative to "no prenatal care" and "unknown timing"?', a: '1 = Months 1–3; 0 = Month 4+ OR No Prenatal Care (included in known-timing denominator). Missing/unknown timing is separated and audited independently.' },
+      { q: '[S2 Estimands] Why do Logistic OR and Modified Poisson PR differ on common prenatal care outcomes (~75%+)?', a: 'They are different estimands (odds ratio vs. probability ratio). For a comparable common binary outcome, OR is generally farther from 1.0 than PR (Barros & Hirakata, 2003).' },
+      { q: '[S2/S3 Causal] Why should a mediator-adjusted regression coefficient NOT be called a "causal direct effect"?', a: 'Because causal direct effects require unverified sequential-ignorability assumptions (no unmeasured mediator–outcome confounding and no exposure-induced confounders).' },
+      { q: '[S3 Geography] How must Multnomah County, Oregon, and Portland city results be separated?', a: 'Multnomah County residence is the primary surveillance unit, Oregon is the descriptive benchmark, and City of Portland data must be labeled separately.' },
+      { q: '[S3 HIA Criteria] Name all 7 HIA assessment criteria used to compare Routine vs. Enhanced Open Card.', a: 'Direction, Magnitude, Severity, Likelihood, Distribution (Equity), Uncertainty, and Feasibility.' },
+      { q: '[S3 M&E] Why does OHA CCO PPC exclude Open Card births, and what is the feasible 2027–2029 pathway?', a: 'OHA CCO PPC samples only CCO-paid deliveries (OHA, 2025). Feasible pathway: OHA APAC–CHS birth certificate linkage + REALD + MMIS/DSSURS FFS Core Set PPC + Acentra/NEMT logs (DUA/capacity unconfirmed).' }
+    ];
+
+    let fcIdx = 0, fcFlipped = false;
+    function renderCard() {
+      const c = flashcards[fcIdx];
+      document.getElementById('fc-side').textContent = 'Card ' + (fcIdx + 1) + ' of ' + flashcards.length + ' · ' + (fcFlipped ? 'Answer' : 'Question (Tap to Flip)');
+      document.getElementById('fc-text').textContent = fcFlipped ? c.a : c.q;
+      document.getElementById('fc-hint').textContent = fcFlipped ? 'Rate recall below →' : 'Retrieve before flipping.';
+      const r = state.cardRatings[fcIdx];
+      document.getElementById('fc-rating-status').textContent = r ? ('Saved rating for Card ' + (fcIdx + 1) + ': ' + r) : 'No rating logged yet.';
+    }
+    function flipCard() { fcFlipped = !fcFlipped; renderCard(); }
+    function nextCard() { fcIdx = (fcIdx + 1) % flashcards.length; fcFlipped = false; renderCard(); }
+    function prevCard() { fcIdx = (fcIdx - 1 + flashcards.length) % flashcards.length; fcFlipped = false; renderCard(); }
+    function rateCard(lbl) { state.cardRatings[fcIdx] = lbl; persist(); renderCard(); }
+
+    function exportAnkiCSV() {
+      const esc = s => '"' + String(s).replace(/"/g, '""') + '"';
+      const rows = [['Front', 'Back', 'Tag'].join(',')];
+      flashcards.forEach((c, i) => rows.push([esc(c.q), esc(c.a), esc('MPH_HIA_Session3_Cumulative Card_' + (i + 1))].join(',')));
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'mph_hia_session03_anki.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    }
+
+    function recordQuiz(qNum, isCorrect, msg) {
+      const fb = document.getElementById('qfb-' + qNum);
+      fb.textContent = msg;
+      fb.className = 'feedback show ' + (isCorrect ? 'good' : 'fix');
+      state.quizCorrect[qNum] = isCorrect;
+      updateQuizSummary();
+      persist();
+    }
+    function updateQuizSummary() {
+      const keys = Object.keys(state.quizCorrect);
+      const hits = keys.filter(k => state.quizCorrect[k] === true).length;
+      state.quizScore = hits + ' / 4 MCQs';
+      document.getElementById('quiz-summary').textContent = 'Bedtime Quiz Score: ' + hits + ' / 4 MCQs correct (' + keys.length + ' attempted)';
+    }
+    function checkShortQ5() {
+      state.q5Short = document.getElementById('q5-short').value;
+      persist();
+      const fb = document.getElementById('qfb-5');
+      fb.innerHTML = '<strong>Benchmark Defense Saved:</strong> OAR 410-141-3850 relies heavily on pre-transition CCO Tier-2 "priority" identification and passive member calls to clinics/Acentra—risking gaps for newly or early-pregnant enrollees who have not yet disclosed pregnancy before Jan 1, 2027, as well as unverified Open Card OB appointment wait times in East Multnomah. Enhanced Alternative B augments (rather than duplicates) those baselines via WIC/FQHC pregnancy triggers, live OB slot checks, CHW/doula navigation, and Open Card FFS surveillance. Key unconfirmed gap: individual PRAMS/APAC–CHS access &amp; Multnomah-specific FFS OB acceptance rates.';
+      fb.className = 'feedback show good';
+    }
+    function completeSession3() {
+      state.completed = true; persist();
+      const fb = document.getElementById('complete-fb');
+      fb.textContent = 'Session 3 self-logged complete in browser! Remember to fill out learning-records/0001–0003 with your actual completion times and outputs.';
+      fb.className = 'feedback show good';
+    }
+
+    applyTheme();
+    syncCoreChecks();
+    if (state.briefDraft) document.getElementById('s3-brief').value = state.briefDraft;
+    if (state.q5Short) document.getElementById('q5-short').value = state.q5Short;
+    updateQuizSummary();
+    renderCard();
+  </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPH Self-Study Studio — Portland Prenatal Care &amp; 2027 OHP Open Card HIA</title>
+  <style>
+    :root {
+      --bg: #FAF8F4; --surface: #FFFFFF; --surface-alt: #F2EFE8; --ink: #1C2623; --muted: #52615C;
+      --primary: #144536; --accent: #B84A32; --accent-soft: #FCECE8; --border: #DDD7CB;
+      --radius: 10px; --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    header.hero { border-bottom: 2px solid var(--primary); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+    .kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+    h1 { font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.35rem); line-height: 1.2; margin: 0 0 0.75rem; color: var(--primary); }
+    .subtitle { color: var(--muted); font-size: 1.02rem; max-width: 74ch; margin: 0; }
+    .meta-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.9rem; margin: 1.5rem 0 2rem; }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; }
+    .stat-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+    .stat-val { font-family: var(--serif); font-size: 1.38rem; font-weight: 700; color: var(--primary); margin-top: 0.2rem; }
+    .progress-panel { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--primary); border-radius: var(--radius); padding: 1.25rem 1.4rem; margin-bottom: 2rem; }
+    .bar-track { height: 12px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin: 0.75rem 0 0.5rem; }
+    .bar-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.35s ease; }
+    h2 { font-family: var(--serif); color: var(--primary); font-size: 1.35rem; margin: 2rem 0 1rem; }
+    .session-grid { display: grid; grid-template-columns: 1fr; gap: 1.1rem; }
+    .session-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .session-meta { font-size: 0.82rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    .session-title { font-family: var(--serif); font-size: 1.2rem; margin: 0.25rem 0 0.4rem; color: var(--ink); }
+    .session-desc { margin: 0; color: var(--muted); font-size: 0.94rem; max-width: 62ch; }
+    .btn { display: inline-block; padding: 0.68rem 1.15rem; border-radius: 7px; font-weight: 600; font-size: 0.92rem; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: #0E3428; }
+    .btn-outline { background: var(--surface); color: var(--primary); border-color: var(--primary); }
+    .file-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; margin-top: 0.75rem; }
+    .file-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; font-size: 0.9rem; }
+    .file-item code { font-weight: 700; color: var(--primary); }
+    .note-banner { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 0.95rem 1.15rem; border-radius: 6px; font-size: 0.92rem; margin-top: 1.75rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="kicker">Pace University MPH · Health Impact Assessment Studio</div>
+      <h1>Does Health Coverage Translate Into Earlier Prenatal Care? — Portland, Oregon</h1>
+      <p class="subtitle">
+        A stateful, evidence-verified 270-minute study workspace combining historical Multnomah County vs. Oregon descriptive/observational rigor with a prospective HIA on adding prenatal continuity &amp; navigation safeguards to Oregon's Jan 1, 2027 Healthier Oregon → OHP Open Card transition.
+      </p>
+    </header>
+
+    <section class="meta-strip" aria-label="Studio parameters">
+      <div class="stat-box"><div class="stat-label">Planned Budget</div><div class="stat-val">270 Minutes</div></div>
+      <div class="stat-box"><div class="stat-label">Pacing Split</div><div class="stat-val">3 × (75m + 15m)</div></div>
+      <div class="stat-box"><div class="stat-label">Surveillance Unit</div><div class="stat-val">Multnomah Co., OR</div></div>
+      <div class="stat-box"><div class="stat-label">Policy Window</div><div class="stat-val">Jan 1, 2027 → 2029</div></div>
+    </section>
+
+    <section class="progress-panel" aria-label="Local browser progress tracker">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <strong>Self-Logged Browser Progress (Planned Budget: 270 Min)</strong>
+        <span id="progress-label" style="font-size:0.9rem; color:var(--muted);">0 / 270 minutes self-logged</span>
+      </div>
+      <div class="bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="270" aria-valuenow="0" id="progress-bar-wrap">
+        <div class="bar-fill" id="progress-fill"></div>
+      </div>
+      <div id="bedtime-status" style="font-size:0.86rem; color:var(--muted);">
+        Completion is unconfirmed until you check off blocks and submit each Before-Bedtime Retrieval module locally.
+      </div>
+    </section>
+
+    <h2>270-Minute Curriculum &amp; Printable Reference</h2>
+    <section class="session-grid">
+      <article class="session-card">
+        <div>
+          <div class="session-meta">Session 01 · Planned: 90 Min (75m Core + 15m Bedtime) · <label><input type="checkbox" id="s1-badge"> Mark complete</label></div>
+          <h3 class="session-title">Foundations, OHP Open Card Policy &amp; Causal Pathways</h3>
+          <p class="session-desc">HIA Screening &amp; Scoping, Jan 1, 2027 Healthier Oregon → Open Card transition (`HR1-FAQ.pdf#page=29`), work-rule timing (`Federal-Changes.aspx`), Andersen × WHO SDOH × APNCU/MICH-08, and DAG classifier.</p>
+        </div>
+        <a class="btn btn-primary" href="lessons/session-01.html">Open Session 1</a>
+      </article>
+
+      <article class="session-card">
+        <div>
+          <div class="session-meta">Session 02 · Planned: 90 Min (75m Core + 15m Bedtime) · <label><input type="checkbox" id="s2-badge"> Mark complete</label></div>
+          <h3 class="session-title">Applied Epidemiology, Real Data &amp; RStudio</h3>
+          <p class="session-desc">RStudio setup, real CDC WONDER/OHA/ACS descriptive comparisons vs. synthetic PRAMS/OHP training code, months 1–3 coding with no care in denominator, OR vs. PR estimands, mediator assumptions, and intro Multnomah GIS.</p>
+        </div>
+        <a class="btn btn-primary" href="lessons/session-02.html">Open Session 2</a>
+      </article>
+
+      <article class="session-card">
+        <div>
+          <div class="session-meta">Session 03 · Planned: 90 Min (75m Core + 15m Bedtime) · <label><input type="checkbox" id="s3-badge"> Mark complete</label></div>
+          <h3 class="session-title">HIA Assessment, Policy Brief &amp; 2027–2029 Monitoring</h3>
+          <p class="session-desc">Existing OHA support audit, 7-dimension Routine vs. Enhanced Assessment Matrix, 1-page OHA/County Executive Policy Brief + Technical Appendix, feasible Open Card M&amp;E table, and cumulative Before-Bedtime Retrieval.</p>
+        </div>
+        <a class="btn btn-primary" href="lessons/session-03.html">Open Session 3</a>
+      </article>
+
+      <article class="session-card">
+        <div>
+          <div class="session-meta">Quick Reference · Print-Ready (@media print)</div>
+          <h3 class="session-title">HIA, Estimand &amp; Policy Reference Cheat Sheet</h3>
+          <p class="session-desc">One-stop desk/print sheet for 6 HIA stages, 7 impact criteria, OR vs. PR estimands, DAG rules, Jan 2027 OHA facts, and core APA 7 citations.</p>
+        </div>
+        <a class="btn btn-outline" href="reference/cheat-sheet.html">Open Cheat Sheet</a>
+      </article>
+    </section>
+
+    <h2>Workspace Files &amp; Templates</h2>
+<p><a href="scripts/00_generate_synthetic_training_data.R">Data generator</a> · <a href="scripts/01_session2_applied_epi_pipeline.R">R analysis script</a> · <a href="data/synthetic_prams_ohp_multnomah.csv">Synthetic practice CSV</a> · <a href="data/SYNTHETIC_DATA_DICTIONARY.md">Data dictionary</a></p>
+<p>Learning records: <a href="learning-records/0001-foundations-hia.md">Session 1</a> · <a href="learning-records/0002-applied-epi-r.md">Session 2</a> · <a href="learning-records/0003-policy-brief-me.md">Session 3</a></p>
+    <section class="file-list">
+      <div class="file-item"><a href="MISSION.md"><code>MISSION.md</code></a><br/>Corrected dual scope, geography tiers, &amp; Pace rubric placeholder.</div>
+      <div class="file-item"><a href="GLOSSARY.md"><code>GLOSSARY.md</code></a><br/>Corrected outcome coding, estimands, &amp; Jan 2027 definitions.</div>
+      <div class="file-item"><a href="RESOURCES.md"><code>RESOURCES.md</code></a><br/>Audited primary sources, DOIs, OHA FAQ, &amp; APAC/PPC docs.</div>
+      <div class="file-item"><code>learning-records/</code><br/>Blank completion templates (0001–0003) for learner verification.</div>
+      <div class="file-item"><a href="SHARE_AND_PRESENT.md"><code>SHARE_AND_PRESENT.md</code></a><br/>Offline sharing, demo outline, and disclosure notes.</div>
+    </section>
+
+    <div class="note-banner">
+      <strong>Methodological Guardrails:</strong> Simulated R outputs are for coding training ONLY; individual-level PRAMS/claims access and Pace rubric extras remain unconfirmed; stakeholder engagement in this desktop HIA is proposed, not conducted.
+    </div>
+  </main>
+
+  <script>
+    const boxes = [1, 2, 3].map(n => document.getElementById('s' + n + '-badge'));
+    const key = 'mph-hia-dashboard-completion';
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || '[]');
+      boxes.forEach((box, i) => { box.checked = saved[i] === true; });
+    } catch (error) {}
+    function showProgress() {
+      const count = boxes.filter(box => box.checked).length;
+      document.getElementById('progress-fill').style.width = (count / boxes.length * 100) + '%';
+      document.getElementById('progress-bar-wrap').setAttribute('aria-valuenow', String(count * 90));
+      document.getElementById('progress-label').textContent = count + ' / 3 sessions marked complete';
+    }
+    boxes.forEach(box => box.addEventListener('change', () => {
+      try { localStorage.setItem(key, JSON.stringify(boxes.map(item => item.checked))); } catch (error) {}
+      showProgress();
+    }));
+    showProgress();
+  </script>
+</body>
+</html>

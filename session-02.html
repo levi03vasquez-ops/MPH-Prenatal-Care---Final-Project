@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session 2 (90 Min): Applied Epidemiology, Real Data &amp; RStudio</title>
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE7;
+      --ink: #1D2724;
+      --muted: #50605B;
+      --primary: #144536;
+      --primary-tint: #E4EFEA;
+      --accent: #B34830;
+      --accent-tint: #FBECE8;
+      --warn: #8A5A00;
+      --warn-tint: #FDF4DF;
+      --ok: #165B33;
+      --ok-tint: #E3F3EA;
+      --border: #DDD6C8;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 10px;
+    }
+    body.bedtime-dark {
+      --bg: #171512;
+      --surface: #221F1A;
+      --surface-soft: #2C2721;
+      --ink: #EFE7DA;
+      --muted: #BFB4A3;
+      --primary: #7FC8A9;
+      --primary-tint: #1E332A;
+      --accent: #E28E72;
+      --accent-tint: #3A231C;
+      --warn: #E5B95C;
+      --warn-tint: #362B14;
+      --ok: #78C991;
+      --ok-tint: #1A3322;
+      --border: #3E372E;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; transition: background 0.25s ease, color 0.25s ease; }
+    a { color: var(--primary); }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; font-size: 0.9rem; }
+    .btn {
+      font-family: var(--sans); font-size: 0.88rem; font-weight: 600;
+      padding: 0.5rem 0.9rem; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink);
+      cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+    body.bedtime-dark .btn-primary { color: #12211B; }
+    .btn-accent { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    body.bedtime-dark .btn-accent { color: #24120C; }
+
+    .wrap { max-width: 920px; margin: 0 auto; padding: 1.75rem 1.25rem 4.5rem; }
+    .kicker { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+    h1 { font-family: var(--serif); font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.22; color: var(--primary); margin: 0.35rem 0 0.75rem; }
+    h2 { font-family: var(--serif); font-size: 1.4rem; color: var(--primary); margin: 0 0 0.75rem; }
+    h3 { font-size: 1.08rem; margin: 1.25rem 0 0.5rem; }
+
+    .budget-box, section.module {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.45rem 1.6rem; margin-bottom: 1.75rem;
+    }
+    .budget-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.55rem 1rem; margin-top: 0.75rem; font-size: 0.89rem; }
+    .budget-item { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border); padding-bottom: 0.25rem; }
+    .budget-time { font-weight: 700; color: var(--accent); }
+    .module-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.6rem; border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; margin-bottom: 1rem; }
+    .time-pill { font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--primary-tint); color: var(--primary); }
+
+    .tag { display: inline-block; font-size: 0.71rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.16rem 0.5rem; border-radius: 4px; margin-right: 0.35rem; }
+    .tag-ev { background: var(--ok-tint); color: var(--ok); }
+    .tag-syn { background: var(--warn-tint); color: var(--warn); }
+    .tag-gap { background: var(--accent-tint); color: var(--accent); }
+
+    .callout { background: var(--surface-soft); border-left: 4px solid var(--primary); padding: 0.95rem 1.15rem; border-radius: 6px; margin: 1rem 0; font-size: 0.95rem; }
+    .callout.warn { border-left-color: var(--accent); background: var(--accent-tint); }
+    pre.code-block {
+      background: #1B2421; color: #E9F0EC; padding: 1rem; border-radius: 8px;
+      overflow-x: auto; font-family: var(--mono); font-size: 0.84rem; line-height: 1.5;
+    }
+    details.es-box { border: 1px solid var(--border); border-radius: 7px; padding: 0.65rem 1rem; margin: 1rem 0; background: var(--surface-soft); }
+    details.es-box summary { cursor: pointer; font-weight: 700; color: var(--primary); font-size: 0.92rem; }
+    details.es-box p { margin: 0.6rem 0 0.2rem; font-size: 0.93rem; }
+
+    table.data-tbl { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    table.data-tbl th, table.data-tbl td { border: 1px solid var(--border); padding: 0.58rem 0.7rem; text-align: left; }
+    table.data-tbl th { background: var(--surface-soft); }
+
+    .interactive-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 8px; padding: 1.15rem 1.25rem; margin: 1.25rem 0; }
+    .opt-btn {
+      display: block; width: 100%; text-align: left; margin: 0.45rem 0; padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--ink);
+      font-family: var(--sans); font-size: 0.91rem; cursor: pointer;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .feedback { margin-top: 0.75rem; padding: 0.8rem 0.95rem; border-radius: 6px; font-size: 0.9rem; display: none; }
+    .feedback.show { display: block; }
+    .feedback.good { background: var(--ok-tint); border-left: 4px solid var(--ok); }
+    .feedback.fix { background: var(--accent-tint); border-left: 4px solid var(--accent); }
+
+    .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.8rem; margin-top: 0.9rem; }
+    .sim-card { background: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 0.75rem; }
+    .sim-num { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; color: var(--primary); }
+
+    textarea.draft-area {
+      width: 100%; min-height: 92px; padding: 0.7rem; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 0.92rem;
+    }
+    .done-check { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.75rem; font-size: 0.88rem; font-weight: 600; color: var(--primary); cursor: pointer; }
+
+    section.bedtime-zone { border: 2px solid var(--accent); background: var(--surface); border-radius: var(--radius); padding: 1.6rem; margin-top: 2rem; }
+    .flashcard {
+      border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-soft);
+      padding: 1.35rem; min-height: 170px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+    }
+    .fc-side-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+    .fc-body { font-size: 1.02rem; margin: 0.75rem 0; }
+    .fc-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; margin-top: 0.75rem; }
+    .quiz-q { border-top: 1px solid var(--border); padding: 1rem 0; }
+    .quiz-q:first-of-type { border-top: none; }
+
+    @media (max-width: 680px) {
+      section.module, section.bedtime-zone { padding: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Session navigation">
+    <div class="topbar-left">
+      <a class="btn" href="../index.html">← Dashboard</a>
+      <strong>Session 02 of 03</strong>
+      <span id="core-progress-pill" style="font-size:0.84rem; color:var(--muted);">0 / 5 core blocks checked</span>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn" id="toggle-bedtime-theme" aria-pressed="false">🌙 Warm Bedtime Mode</button>
+      <a class="btn btn-accent" href="#bedtime-retrieval">Skip to Bedtime Retrieval (15m)</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header>
+      <div class="kicker">MPH Self-Study Studio · Session 2 (90 Minutes · Cumulative 180 / 270)</div>
+      <h1>Applied Epidemiology, Real Public Data &amp; RStudio Analysis</h1>
+      <p style="color:var(--muted); margin-top:0.4rem;">
+        Pair authentic CDC WONDER, OHA, and ACS benchmarks for Multnomah County with a hands-on RStudio regression workflow using your segregated synthetic training file (<code>scripts/01_session2_applied_epi_pipeline.R</code>).
+      </p>
+    </header>
+
+    <section class="budget-box" aria-label="Session 2 minute-by-minute budget">
+      <strong>Strict 90-Minute Active Time Budget (Part of 270-Minute Total)</strong>
+      <div class="budget-grid">
+        <div class="budget-item"><span>1. RStudio Setup &amp; Real Data Architecture</span><span class="budget-time">15 min</span></div>
+        <div class="budget-item"><span>2. Data Cleaning &amp; Missingness Audit</span><span class="budget-time">15 min</span></div>
+        <div class="budget-item"><span>3. Descriptives &amp; ggplot2 Visualization</span><span class="budget-time">15 min</span></div>
+        <div class="budget-item"><span>4. Logistic Regression, OR vs. PR &amp; DAGs</span><span class="budget-time">15 min</span></div>
+        <div class="budget-item"><span>5. Intro GIS &amp; Multnomah Spatial Barriers</span><span class="budget-time">15 min</span></div>
+        <div class="budget-item"><span>6. Bedtime Quiz + Spaced Flashcards</span><span class="budget-time">15 min</span></div>
+      </div>
+    </section>
+
+    <!-- BLOCK 1 -->
+    <section class="module" id="block-1">
+      <div class="module-head">
+        <h2>1. RStudio Architecture &amp; Authentic Multnomah vs. U.S. Baselines</h2>
+        <span class="time-pill">15 Minutes</span>
+      </div>
+
+      <p>
+        <span class="tag tag-ev">Established Evidence</span>
+        Newly verified <strong>CDC/NCHS 2024 Final Births (NVSR 75-2, 2026)</strong> show U.S. first-trimester prenatal care slipped again to <strong>75.5% in 2024</strong> (down from 76.1% in 2023—the lowest mark since comparable 2016 data at 77.1%), while late or no prenatal care rose to <strong>7.3%</strong> and Medicaid paid for <strong>40.2%</strong> of U.S. deliveries. Meanwhile, <strong>ACS 2020–2024</strong> county data shows Multnomah County's ~104,459 foreign-born residents (13.0% of the county vs. 9.8% statewide) face a <strong>12.0% uninsurance rate versus 4.7% among U.S.-born residents</strong>, with 45.3% speaking English less than "very well."
+      </p>
+
+      <div class="callout warn">
+        <strong>Two-Track Data Firewall in RStudio:</strong> Organize your <code>.Rproj</code> folder into <code>data/real/</code> (CDC WONDER exports, OHA county tables, ACS pulls) and <code>data/synthetic_prams_ohp_multnomah.csv</code>. First run <code>scripts/00_generate_synthetic_training_data.R</code> to create your 1,800-row practice file, then step through <code>scripts/01_session2_applied_epi_pipeline.R</code>.
+      </div>
+
+      <div class="interactive-box">
+        <h4>Socratic Checkpoint 1 — Choosing the Right Real Dataset for Each HIA Question</h4>
+        <p>You need (a) exact 2019–2024 counts of first-trimester care in Multnomah County vs. Oregon, and (b) reasons why insured Oregonians still delay care. Which authentic dataset pairing answers those two needs?</p>
+        <button type="button" class="opt-btn" onclick="gradeMC('fb1', false, 'ACS tracks demographics, language, and insurance coverage, but ACS does not collect prenatal visit timing or trimester of care.')">A) ACS alone for both (a) and (b).</button>
+        <button type="button" class="opt-btn" onclick="gradeMC('fb1', true, 'Exact pairing! CDC WONDER Natality / OHA Vital Statistics supply population birth-certificate counts for prenatal care timing by county/state, while Oregon PRAMS &amp; OHIS capture pre-pregnancy insurance and cost/access barriers among insured respondents.')">B) CDC WONDER Natality / OHA Vital Statistics for (a) county-vs-state prenatal timing, paired with Oregon PRAMS / OHIS for (b) pre-pregnancy coverage and access barriers.</button>
+        <button type="button" class="opt-btn" onclick="gradeMC('fb1', false, 'Never use the synthetic training CSV for real Portland/Oregon baseline facts—it is strictly for R method training.')">C) Your synthetic PRAMS/OHP CSV for (a) and CDC WONDER for (b).</button>
+        <div class="feedback" id="fb1"></div>
+      </div>
+
+      <label class="done-check"><input type="checkbox" class="core-check" data-block="1" /> Mark Block 1 complete (15 min)</label>
+    </section>
+
+    <!-- BLOCK 2 -->
+    <section class="module" id="block-2">
+      <div class="module-head">
+        <h2>2. Data Import, Missingness Audits &amp; <code>case_when()</code> Cleaning</h2>
+        <span class="time-pill">15 Minutes</span>
+      </div>
+
+      <p>
+        In vital statistics and survey datasets, "missing" rarely arrives as clean <code>NA</code>—it hides as sentinel integers like <code>99</code> (Unknown) or <code>88</code> (No Prenatal Care). Treating <code>88</code> as missing erases the highest-risk group, while treating <code>99</code> as late care biases prevalence downward. Look at Step 2 in your R script:
+      </p>
+
+<pre class="code-block">clean_df &lt;- raw_df |&gt;
+  mutate(
+    first_trimester_pnc = case_when(
+      first_visit_month %in% 1:3        ~ 1L,
+      first_visit_month %in% c(4:9, 88) ~ 0L,
+      TRUE                              ~ NA_integer_
+    )
+  )</pre>
+
+      <div class="interactive-box">
+        <h4>RStudio Debugging Drill — Spot the Silent Data Bug</h4>
+        <p>Suppose a colleague instead wrote: <code>ifelse(first_visit_month &lt;= 3, 1, 0)</code> on <code>raw_df</code> before filtering out <code>99</code> and <code>88</code>. What happens to rows coded <code>99</code> (Unknown)? What happens to <code>NA</code> rows?</p>
+        <button type="button" class="opt-btn" onclick="gradeMC('fb2', true, 'Spot on! Because 99 is NOT <= 3, ifelse() silently lumps Unknown (99) into 0 (late/no care), fabricating false late-care cases and obscuring missingness bias—while NA stays NA. Always audit codes 88 vs 99 explicitly with case_when()!')">A) Unknowns (99) get silently recoded to 0 (late/no care), artificially depressing 1st-trimester rates and hiding informative missingness.</button>
+        <button type="button" class="opt-btn" onclick="gradeMC('fb2', false, 'Check again: 99 is greater than 3, so ifelse(first_visit_month <= 3, 1, 0) evaluates FALSE and assigns 0 rather than NA!')">B) Both 99 and NA automatically become NA, so no harm is done.</button>
+        <div class="feedback" id="fb2"></div>
+      </div>
+
+      <label class="done-check"><input type="checkbox" class="core-check" data-block="2" /> Mark Block 2 complete (15 min)</label>
+    </section>
+
+    <!-- BLOCK 3 -->
+    <section class="module" id="block-3">
+      <div class="module-head">
+        <h2>3. Descriptive Tables, Temporal Traps &amp; <code>ggplot2</code></h2>
+        <span class="time-pill">15 Minutes</span>
+      </div>
+
+      <p>
+        <span class="tag tag-syn">Synthetic R Training Check</span>
+        When you run Step 3 of <code>01_session2_applied_epi_pipeline.R</code> in RStudio, inspect the cross-tabulation between <code>early_ins_label</code> and <code>delivery_payer_bc</code>. Roughly <strong>~70% of synthetic births that were <em>uninsured in early pregnancy</em> end up coded as <code>Medicaid_OHP</code> at delivery</strong>! That single table proves why birth-certificate delivery payer cannot substitute for PRAMS pre-pregnancy/early-pregnancy insurance.
+      </p>
+
+      <p>
+        Next, inspect the dodged bar chart with 95% confidence-interval error bars (<code>p_strat</code>). Instead of one overall average, plotting <code>early_ins_label</code> stratified by <code>barrier_label</code> lets OHA decision-makers see <em>effect modification</em> at a glance: the insurance jump is large when transit/language barriers are absent, and visibly compressed when severe barriers remain.
+      </p>
+
+      <label class="done-check"><input type="checkbox" class="core-check" data-block="3" /> Mark Block 3 complete (15 min)</label>
+    </section>
+
+    <!-- BLOCK 4 -->
+    <section class="module" id="block-4">
+      <div class="module-head">
+        <h2>4. Multivariable Logistic Regression, OR vs. PR &amp; Predicted Probabilities</h2>
+        <span class="time-pill">15 Minutes</span>
+      </div>
+
+      <p>
+        <span class="tag tag-ev">Established Method (Barros &amp; Hirakata, 2003)</span>
+        In R, <code>glm(y ~ x + confounders, family = binomial())</code> fits a logistic model on the <em>log-odds</em> scale; <code>exp(coef())</code> turns log-odds into <strong>Odds Ratios (ORs)</strong>. Because first-trimester care is common (~75–80% in Oregon/Multnomah), an OR exaggerates the relative difference away from <code>1.0</code> compared with the <strong>Prevalence Ratio (PR)</strong>. Test that mathematical reality live below:
+      </p>
+
+      <!-- LIVE OR vs PR SIMULATOR -->
+      <div class="interactive-box" aria-label="Interactive Odds Ratio vs Prevalence Ratio Calculator">
+        <h4>Interactive Simulator — Why Logistic OR Inflates PR for Common Outcomes</h4>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
+          <div>
+            <label for="sl-p0"><strong>Uninsured 1st-Tri Prevalence (p₀): <span id="lbl-p0">62%</span></strong></label><br/>
+            <input type="range" id="sl-p0" min="10" max="80" value="62" style="width:100%;" oninput="updateORSim()" />
+          </div>
+          <div>
+            <label for="sl-pr"><strong>Target Prevalence Ratio (PR): <span id="lbl-pr">1.25</span></strong></label><br/>
+            <input type="range" id="sl-pr" min="1.05" max="1.60" step="0.05" value="1.25" style="width:100%;" oninput="updateORSim()" />
+          </div>
+        </div>
+        <div class="sim-grid">
+          <div class="sim-card"><div style="font-size:0.8rem; color:var(--muted);">Insured Prevalence (p₁)</div><div class="sim-num" id="out-p1">77.5%</div></div>
+          <div class="sim-card"><div style="font-size:0.8rem; color:var(--muted);">Prevalence Diff (RD)</div><div class="sim-num" id="out-rd">+15.5 pp</div></div>
+          <div class="sim-card"><div style="font-size:0.8rem; color:var(--muted);">True Prevalence Ratio (PR)</div><div class="sim-num" id="out-pr">1.25</div></div>
+          <div class="sim-card"><div style="font-size:0.8rem; color:var(--muted);">Logistic Odds Ratio (OR)</div><div class="sim-num" id="out-or" style="color:var(--accent);">2.11</div></div>
+        </div>
+        <p style="font-size:0.85rem; color:var(--muted); margin:0.65rem 0 0;">
+          Notice: At <code>p₀ = 62%</code> and <code>p₁ = 77.5%</code>, the true likelihood of early care is <strong>1.25×</strong> higher—yet a logistic regression reports an <strong>OR of 2.11</strong>! Never tell OHA policymakers "insured women are 2.11× more likely" when quoting an Odds Ratio; report <strong>Adjusted Predicted Probabilities</strong> and <strong>Modified Poisson PRs</strong> alongside ORs.
+        </p>
+      </div>
+
+      <details class="es-box">
+        <summary>Español: Clave Conceptual — Log-Odds, OR vs. PR y Probabilidades Predichas en R</summary>
+        <p>
+          La regresión logística (<code>glm(..., family = binomial)</code>) modela el logaritmo de los momios (<em>log-odds</em>). Al exponenciar (<code>exp(coef())</code>) obtienes el <strong>Odds Ratio (OR)</strong>. Cuando el evento es muy frecuente (75–80% de inicio prenatal en el primer trimestre), el OR siempre se aleja más de 1.0 que la <strong>Razón de Prevalencia (PR)</strong>, generando la ilusión de un efecto más grande si se interpreta mal. Por eso, en R calculamos también: (1) una regresión de <strong>Poisson modificada con varianza robusta</strong> (<code>sandwich::vcovHC</code>) para obtener el PR directo, y (2) <strong>probabilidades predichas ajustadas</strong> (<code>predict(..., type = "response")</code>), que expresan la diferencia en puntos porcentuales comprensibles para políticas públicas.
+        </p>
+      </details>
+
+      <div class="interactive-box">
+        <h4>Socratic Checkpoint 2 — Interpreting Models 2 vs. 3 in Your R Script</h4>
+        <p>In Step 4 of <code>01_session2_applied_epi_pipeline.R</code>, when you add <code>clinic_wait_barrier</code> (Model 3) to Model 2, the estimated OR for <code>early_preg_insured</code> shrinks noticeably toward <code>1.0</code>. Which conclusion is epidemiologically valid?</p>
+        <button type="button" class="opt-btn" onclick="gradeMC('fb4', false, 'Careful! Adding a downstream mediator absorbs part of the mechanism through which coverage works—shrinking the coefficient is expected mediator blocking, NOT proof that insurance has no total effect.')">A) Insurance coverage is mostly confounded by clinic wait times, so Model 3 is the unbiased total effect.</button>
+        <button type="button" class="opt-btn" onclick="gradeMC('fb4', true, 'Exact! Clinic wait/network acceptance is a mediator on the pathway Coverage -> Network Acceptance -> Timely Care. Model 2 estimates the total effect of insurance; comparing Model 2 vs. Model 3 reveals how much of the coverage advantage operates through faster clinic intake.')">B) Model 2 estimates the total effect of insurance, while Model 3 blocks part of the causal pathway through clinic wait times—showing how network friction mediates access.</button>
+        <div class="feedback" id="fb4"></div>
+      </div>
+
+      <label class="done-check"><input type="checkbox" class="core-check" data-block="4" /> Mark Block 4 complete (15 min)</label>
+    </section>
+
+    <!-- BLOCK 5 -->
+    <section class="module" id="block-5">
+      <div class="module-head">
+        <h2>5. Intro GIS, Multnomah Spatial Barriers &amp; Ecological Fallacy</h2>
+        <span class="time-pill">15 Minutes</span>
+      </div>
+
+      <p>
+        <span class="tag tag-ev">Established Evidence (ACS 2020–2024 PUMAs)</span>
+        Multnomah County's linguistic and uninsurance vulnerabilities are not evenly distributed: foreign-born residents comprise <strong>19.6% of East Portland</strong> and <strong>17.2% of East Multnomah (Gresham/Troutdale)</strong> compared with <strong>6.7%–8.7% in North/Northeast Portland</strong>. Step 7 of your R script shows how <code>tidycensus::get_acs(..., geometry = TRUE)</code> + <code>sf</code> builds tract-level choropleths in 12 lines of code.
+      </p>
+
+      <div class="callout warn">
+        <strong>Ecological Fallacy Guardrail:</strong> Finding that an East Portland census tract has 20% foreign-born residents and lower average 1st-trimester prenatal care does <em>not</em> prove that individual foreign-born residents inside that tract caused the drop—nor that every resident in Westside tracts has high access. Pair tract maps (spatial targeting for CHWs/navigation in Alternative B) with individual-level evidence (PRAMS/Swartz et al.) rather than inferring individual causality from tract averages.
+      </div>
+
+      <details class="es-box">
+        <summary>Español: Clave Conceptual — Falacia Ecológica en Mapas Censales</summary>
+        <p>
+          La <strong>falacia ecológica</strong> ocurre cuando asumimos que una correlación observada a nivel de área geográfica (por ejemplo, tramo censal o condado) se cumple automáticamente para cada persona dentro de esa área. En tu HIA, los mapas del censo (ACS) sirven para ubicar <em>dónde</em> concentrar promotores de salud (CHWs) y traducción en el este de Portland, mientras que la inferencia causal individual proviene de estudios de cohorte o encuestas individuales (PRAMS, Swartz et al.).
+        </p>
+      </details>
+
+      <label class="done-check"><input type="checkbox" class="core-check" data-block="5" /> Mark Block 5 complete (15 min)</label>
+    </section>
+
+    <!-- BLOCK 6: BEDTIME RETRIEVAL -->
+    <section class="bedtime-zone" id="bedtime-retrieval">
+      <div class="module-head">
+        <div>
+          <div class="kicker">Mandatory Sleep-Consolidation Module · 15 Minutes</div>
+          <h2 style="margin:0.2rem 0 0;">Before-Bedtime Retrieval &amp; Spaced Interleaving</h2>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" class="btn" id="toggle-bedtime-theme-2">🌙 Toggle Warm Dark Mode</button>
+          <button type="button" class="btn btn-primary" onclick="exportAnkiCSV()">⬇ Export Anki .CSV (8 Cards)</button>
+        </div>
+      </div>
+
+      <p style="font-size:0.93rem; color:var(--muted);">
+        Includes <strong>spaced interleaving from Session 1</strong> alongside Session 2 R/biostatistics checks. Retrieve before flipping or clicking!
+      </p>
+
+      <h3>Part A — Active-Recall Flashcards (8 Cards: Session 1 + Session 2)</h3>
+      <div style="margin:1rem 0;">
+        <div class="flashcard" id="flashcard-box" tabindex="0" role="button" aria-label="Click to flip flashcard" onclick="flipCard()">
+          <div>
+            <div class="fc-side-label" id="fc-side">Card 1 of 8</div>
+            <div class="fc-body" id="fc-text">Loading...</div>
+          </div>
+          <div style="font-size:0.82rem; color:var(--muted);" id="fc-hint">Tap card to reveal answer</div>
+        </div>
+        <div class="fc-controls">
+          <div>
+            <button type="button" class="btn" onclick="prevCard()">← Prev</button>
+            <button type="button" class="btn" onclick="nextCard()">Next →</button>
+          </div>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <button type="button" class="btn" onclick="rateCard('Got it')">✅ Got it</button>
+            <button type="button" class="btn" onclick="rateCard('Shaky')">🟡 Shaky</button>
+            <button type="button" class="btn" onclick="rateCard('Missed')">🔴 Missed</button>
+          </div>
+        </div>
+        <div id="fc-rating-status" style="font-size:0.84rem; color:var(--muted); margin-top:0.45rem;"></div>
+      </div>
+
+      <h3>Part B — Bedtime Retrieval Quiz (Interleaved Session 1 + Session 2)</h3>
+
+      <div class="quiz-q">
+        <p><strong>Q1 [Spaced Session 1]:</strong> Why does OHA's standard CCO Prenatal &amp; Postpartum Care incentive metric (PPC, NQF 1517) fail as a standalone safety net for monitoring the 2027 Healthier Oregon shift?</p>
+        <button type="button" class="opt-btn" onclick="recordQuiz(1, true, 'Correct! CCO PPC only evaluates CCO-paid deliveries. Once ~100,000 Healthier Oregon members move to OHP Open Card FFS in Jan 2027, they leave CCO denominators—requiring explicit Open Card FFS surveillance.')">A) PPC only tracks CCO-paid deliveries, so members moved onto OHP Open Card FFS drop out of CCO quality reporting.</button>
+        <button type="button" class="opt-btn" onclick="recordQuiz(1, false, 'Incorrect—PPC covers both first-trimester and 42-day post-enrollment care, but its denominator is restricted to CCO enrollees.')">B) PPC only measures postpartum dental care.</button>
+        <div class="feedback" id="qfb-1"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p><strong>Q2 [Spaced Session 1]:</strong> According to CDC/NCHS Final 2024 Births (NVSR 75-2), what happened to national U.S. first-trimester prenatal care in 2024?</p>
+        <button type="button" class="opt-btn" onclick="recordQuiz(2, false, 'Incorrect—that is Oregon’s higher statewide benchmark, not the 2024 U.S. trend.')">A) It climbed to 85.0% nationally.</button>
+        <button type="button" class="opt-btn" onclick="recordQuiz(2, true, 'Correct! U.S. first-trimester prenatal care declined to 75.5% in 2024 (from 76.1% in 2023), the lowest since comparable 2016 data.')">B) It declined to 75.5% (lowest since comparable 2016 data), while late/no care rose to 7.3%.</button>
+        <div class="feedback" id="qfb-2"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p><strong>Q3 [Session 2 Biostats]:</strong> In your R pipeline, an adjusted logistic model yields <code>OR = 2.11</code> while modified Poisson yields <code>PR = 1.25</code> for early-pregnancy insurance predicting 1st-trimester initiation. Why are both mathematically consistent?</p>
+        <button type="button" class="opt-btn" onclick="recordQuiz(3, true, 'Correct! Because 1st-trimester initiation is a common outcome (~75–80%), the rare-disease assumption fails and OR diverges upward from PR (Barros &amp; Hirakata, 2003).')">A) The outcome is common (~75–80%), so the rare-disease assumption fails and OR systematically exceeds PR.</button>
+        <button type="button" class="opt-btn" onclick="recordQuiz(3, false, 'Incorrect—you can run both on the exact same dataset; divergence comes from odds vs probability scaling when outcomes are frequent.')">B) Poisson regression had a coding error because the outcome is binary.</button>
+        <div class="feedback" id="qfb-3"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p><strong>Q4 [Session 2 R &amp; Effect Modification]:</strong> In <code>glm(y ~ insured * barrier + confounders, family = binomial)</code>, what does a statistically significant interaction term <code>insured:barrier</code> (&lt; 1.0 on OR scale) tell OHA policymakers?</p>
+        <button type="button" class="opt-btn" onclick="recordQuiz(4, true, 'Correct! An interaction OR < 1.0 indicates effect modification: the protective boost of insurance on timely initiation is significantly weaker when severe language or transit barriers persist.')">A) The benefit of insurance on 1st-trimester initiation is attenuated when severe language or transit barriers exist—justifying wrap-around safeguards like Alternative B.</button>
+        <button type="button" class="opt-btn" onclick="recordQuiz(4, false, 'Incorrect—an interaction term tests effect modification across subgroups, not whether a variable is a mediator.')">B) That language barriers are caused by having insurance.</button>
+        <div class="feedback" id="qfb-4"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p><strong>Q5 [Project Critical Thinking Short Answer]:</strong> Explain in 2–3 sentences (1) how you will explain the synthetic R dataset honestly in your Pace HIA Methods section without contaminating Portland/Oregon claims, and (2) how ACS PUMA disparities in East Portland inform Alternative B without committing the ecological fallacy.</p>
+        <textarea class="draft-area" id="q5-short" placeholder="Write your concise methodological defense here..."></textarea>
+        <div style="margin-top:0.55rem;">
+          <button type="button" class="btn btn-primary" onclick="checkShortQ5()">Reveal Benchmark &amp; Save</button>
+        </div>
+        <div class="feedback" id="qfb-5"></div>
+      </div>
+
+      <div style="margin-top:1.35rem; padding-top:1rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+        <div id="quiz-summary" style="font-weight:700; color:var(--primary);">Bedtime Quiz Score: 0 / 4 MCQs attempted</div>
+        <button type="button" class="btn btn-accent" onclick="completeSession2()">✓ Complete Session 2 &amp; Log 180 / 270 Minutes</button>
+      </div>
+      <div class="feedback" id="complete-fb"></div>
+    </section>
+
+    <section class="module" style="margin-top:1.75rem;">
+      <details>
+        <summary style="cursor:pointer; font-weight:700; font-size:1.05rem; color:var(--primary);">
+          Evidence &amp; Verification Audit Panel (Session 2 Sources in RESOURCES.md)
+        </summary>
+        <div style="margin-top:0.9rem; font-size:0.9rem;">
+          <ul>
+            <li><strong>CDC/NCHS NVSR 75-2 (June 9, 2026) — U.S. 2024 75.5% 1st-trimester care, 7.3% late/no care, 40.2% Medicaid deliveries:</strong> <code>VERIFIED</code>.</li>
+            <li><strong>Barros &amp; Hirakata (2003) — Modified Poisson / PR vs. OR divergence:</strong> <code>VERIFIED</code> (<code>https://doi.org/10.1186/1471-2288-3-21</code>).</li>
+            <li><strong>ACS 2020–2024 Multnomah Foreign-Born (13.0%), LEP (45.3%), Uninsured (12.0% vs 4.7%), &amp; PUMA East Portland (19.6%) vs North/NE (6.7%–8.7%):</strong> <code>VERIFIED SECONDARY SUMMARY</code> — run Step 7 <code>tidycensus</code> pull in RStudio to verify direct Census API tables <code>B05002</code>/<code>C16001</code>.</li>
+            <li><strong>Synthetic Individual Dataset (<code>data/synthetic_prams_ohp_multnomah.csv</code>):</strong> <code>TRAINING ONLY — NOT EMPIRICAL EVIDENCE</code>.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'mph_hia_studio_s2';
+    let state = { dark: false, coreChecked: [], q5Short: '', quizCorrect: {}, cardRatings: {}, completed: false };
+    try { state = Object.assign(state, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')); } catch (e) {}
+
+    function persist() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+    function applyTheme() {
+      document.body.classList.toggle('bedtime-dark', !!state.dark);
+      const b1 = document.getElementById('toggle-bedtime-theme');
+      const b2 = document.getElementById('toggle-bedtime-theme-2');
+      if (b1) {
+        b1.setAttribute('aria-pressed', String(!!state.dark));
+        b1.textContent = state.dark ? '☀️ Editorial Light Mode' : '🌙 Warm Bedtime Mode';
+      }
+      if (b2) b2.textContent = state.dark ? '☀️ Editorial Light Mode' : '🌙 Toggle Warm Dark Mode';
+    }
+    function toggleDark() { state.dark = !state.dark; applyTheme(); persist(); }
+    document.getElementById('toggle-bedtime-theme').addEventListener('click', toggleDark);
+    document.getElementById('toggle-bedtime-theme-2').addEventListener('click', toggleDark);
+
+    function syncCoreChecks() {
+      document.querySelectorAll('.core-check').forEach(cb => {
+        const id = cb.getAttribute('data-block');
+        cb.checked = state.coreChecked.includes(id);
+        cb.addEventListener('change', () => {
+          if (cb.checked && !state.coreChecked.includes(id)) state.coreChecked.push(id);
+          if (!cb.checked) state.coreChecked = state.coreChecked.filter(x => x !== id);
+          document.getElementById('core-progress-pill').textContent = state.coreChecked.length + ' / 5 core blocks checked';
+          persist();
+        });
+      });
+      document.getElementById('core-progress-pill').textContent = state.coreChecked.length + ' / 5 core blocks checked';
+    }
+
+    function gradeMC(id, isCorrect, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.className = 'feedback show ' + (isCorrect ? 'good' : 'fix');
+    }
+
+    function updateORSim() {
+      const p0 = Number(document.getElementById('sl-p0').value) / 100;
+      const targetPR = Number(document.getElementById('sl-pr').value);
+      const p1 = Math.min(0.98, p0 * targetPR);
+      const effPR = p1 / p0;
+      const odds0 = p0 / (1 - p0);
+      const odds1 = p1 / (1 - p1);
+      const orVal = odds1 / odds0;
+
+      document.getElementById('lbl-p0').textContent = Math.round(p0 * 100) + '%';
+      document.getElementById('lbl-pr').textContent = targetPR.toFixed(2);
+      document.getElementById('out-p1').textContent = (p1 * 100).toFixed(1) + '%';
+      document.getElementById('out-rd').textContent = '+' + ((p1 - p0) * 100).toFixed(1) + ' pp';
+      document.getElementById('out-pr').textContent = effPR.toFixed(2);
+      document.getElementById('out-or').textContent = orVal.toFixed(2);
+    }
+
+    const flashcards = [
+      { q: '[Session 1 Spaced] When does Healthier Oregon move from CCOs to OHP Open Card, and what stays vs. changes?', a: 'January 1, 2027 (~100,000 members). Covered benefits & interpreters stay identical; provider networks differ, CCO flex funds disappear, and care coordination shifts (OHA, 2026a).' },
+      { q: '[Session 1 Spaced] Why does a desktop HIA fall short of SOPHIA MEPS, and how do we mitigate it?', a: 'SOPHIA MEPS requires participatory stakeholder engagement (Whitehead et al., 2022). Document the desktop boundary transparently and build co-validation into Alternative B & 2027–2029 M&E.' },
+      { q: 'Why do we recode first_visit_month = 99 (Unknown) separately from 88 (No care) in R?', a: '88 is true 0 (no care); 99 is missing timing. Mixing 99 into 0 via naive ifelse() fabricates late-care cases and masks informative missingness.' },
+      { q: 'Why is birth-certificate delivery_payer_bc a temporal trap for Component 1?', a: 'Uninsured pregnant people frequently enroll in OHP in trimesters 2–3 or at delivery, so delivery payer misclassifies early-pregnancy exposure.' },
+      { q: 'When does an Odds Ratio (OR) diverge sharply upward from a Prevalence Ratio (PR)?', a: 'Whenever the outcome is common (>10%). Because 1st-trimester care is ~75–80%, OR > PR (Barros & Hirakata, 2003); report modified Poisson PRs + adjusted predicted probabilities.' },
+      { q: 'How do you compute Adjusted Predicted Probabilities (marginal standardization) in base R after glm()?', a: 'Create two counterfactual copies of analytic_df setting exposure = 0 and exposure = 1, call predict(model, newdata = ..., type = "response"), and take the mean of each.' },
+      { q: 'In our DAG, why do we compare a Confounder-Adjusted model vs. a Mediator-Added model?', a: 'Confounders precede exposure and must be adjusted for total effects; adding a downstream mediator (clinic wait barrier) blocks part of the policy mechanism.' },
+      { q: 'What is the Ecological Fallacy in East Portland ACS spatial mapping?', a: 'Inferring individual-level causation from tract-level averages. Use ACS PUMA/tract maps (19.6% foreign-born in East Portland) to target CHW/navigation resources, not to prove individual causality.' }
+    ];
+
+    let fcIdx = 0, fcFlipped = false;
+    function renderCard() {
+      const c = flashcards[fcIdx];
+      document.getElementById('fc-side').textContent = 'Card ' + (fcIdx + 1) + ' of ' + flashcards.length + ' · ' + (fcFlipped ? 'Answer' : 'Question (Tap to Flip)');
+      document.getElementById('fc-text').textContent = fcFlipped ? c.a : c.q;
+      document.getElementById('fc-hint').textContent = fcFlipped ? 'Rate your recall below →' : 'Retrieve mentally before flipping.';
+      const r = state.cardRatings[fcIdx];
+      document.getElementById('fc-rating-status').textContent = r ? ('Saved rating for Card ' + (fcIdx + 1) + ': ' + r) : 'No rating logged yet.';
+    }
+    function flipCard() { fcFlipped = !fcFlipped; renderCard(); }
+    function nextCard() { fcIdx = (fcIdx + 1) % flashcards.length; fcFlipped = false; renderCard(); }
+    function prevCard() { fcIdx = (fcIdx - 1 + flashcards.length) % flashcards.length; fcFlipped = false; renderCard(); }
+    function rateCard(lbl) { state.cardRatings[fcIdx] = lbl; persist(); renderCard(); }
+
+    function exportAnkiCSV() {
+      const esc = s => '"' + String(s).replace(/"/g, '""') + '"';
+      const rows = [['Front', 'Back', 'Tag'].join(',')];
+      flashcards.forEach((c, i) => rows.push([esc(c.q), esc(c.a), esc('MPH_HIA_Session2 Card_' + (i + 1))].join(',')));
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'mph_hia_session02_anki.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    }
+
+    function recordQuiz(qNum, isCorrect, msg) {
+      const fb = document.getElementById('qfb-' + qNum);
+      fb.textContent = msg;
+      fb.className = 'feedback show ' + (isCorrect ? 'good' : 'fix');
+      state.quizCorrect[qNum] = isCorrect;
+      updateQuizSummary();
+      persist();
+    }
+    function updateQuizSummary() {
+      const keys = Object.keys(state.quizCorrect);
+      const hits = keys.filter(k => state.quizCorrect[k] === true).length;
+      state.quizScore = hits + ' / 4 MCQs';
+      document.getElementById('quiz-summary').textContent = 'Bedtime Quiz Score: ' + hits + ' / 4 MCQs correct (' + keys.length + ' attempted)';
+    }
+    function checkShortQ5() {
+      state.q5Short = document.getElementById('q5-short').value;
+      persist();
+      const fb = document.getElementById('qfb-5');
+      fb.innerHTML = '<strong>Benchmark Saved:</strong> (1) Clearly designate the synthetic R dataset in a dedicated <em>Methodological Demonstration / Training Pipeline</em> note so readers know all real Portland/Oregon claims come exclusively from CDC WONDER, OHA, OHIS, PRAMS, ACS, and peer-reviewed studies; (2) Use East Portland/Gresham ACS concentrations (19.6% / 17.2% foreign-born) for geographic resource allocation of Alternative B CHWs &amp; navigators rather than claiming individual-level causation from tract percentages.';
+      fb.className = 'feedback show good';
+    }
+    function completeSession2() {
+      state.completed = true; persist();
+      const fb = document.getElementById('complete-fb');
+      fb.textContent = 'Session 2 logged complete (180 / 270 cumulative minutes). Ready for Session 3: HIA Impact Assessment Matrix, Policy Brief & Monitoring!';
+      fb.className = 'feedback show good';
+    }
+
+    applyTheme();
+    syncCoreChecks();
+    updateORSim();
+    if (state.q5Short) document.getElementById('q5-short').value = state.q5Short;
+    updateQuizSummary();
+    renderCard();
+  </script>
+</body>
+</html>

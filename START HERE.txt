@@ -1,0 +1,9 @@
+Extract the ZIP and open index.html in Chrome. Keep the folders together.
+
+The three lessons are planned for 75 minutes of core work and 15 minutes of retrieval each. Public source links require internet access.
+
+For Session 2, use this folder as your RStudio working directory. The included CSV is synthetic training data. Run scripts/00_generate_synthetic_training_data.R to regenerate it, then work through scripts/01_session2_applied_epi_pipeline.R. Install the listed R packages if prompted.
+
+Dashboard checkboxes track your progress in the browser. Record actual minutes in the learning records.
+
+Before citing policy dates, check current OHA guidance. Older lesson wording may omit the separate hold-harmless period for Medicaid work-rule enforcement. See https://www.oregon.gov/oha/HSD/OHP/Pages/Federal-Changes.aspx
