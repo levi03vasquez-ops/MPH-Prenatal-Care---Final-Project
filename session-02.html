@@ -286,10 +286,8 @@
       </div>
 
       <details class="es-box">
-        <summary>Español: Clave Conceptual — Log-Odds, OR vs. PR y Probabilidades Predichas en R</summary>
-        <p>
-          La regresión logística (<code>glm(..., family = binomial)</code>) modela el logaritmo de los momios (<em>log-odds</em>). Al exponenciar (<code>exp(coef())</code>) obtienes el <strong>Odds Ratio (OR)</strong>. Cuando el evento es muy frecuente (75–80% de inicio prenatal en el primer trimestre), el OR siempre se aleja más de 1.0 que la <strong>Razón de Prevalencia (PR)</strong>, generando la ilusión de un efecto más grande si se interpreta mal. Por eso, en R calculamos también: (1) una regresión de <strong>Poisson modificada con varianza robusta</strong> (<code>sandwich::vcovHC</code>) para obtener el PR directo, y (2) <strong>probabilidades predichas ajustadas</strong> (<code>predict(..., type = "response")</code>), que expresan la diferencia en puntos porcentuales comprensibles para políticas públicas.
-        </p>
+        <summary>Log odds, odds ratios, prevalence ratios, and predicted probabilities in R</summary>
+        <p>Logistic regression (<code>glm(..., family = binomial)</code>) models the log odds of an outcome. Exponentiating a predictor’s coefficient with <code>exp(coef(model))</code> gives an <strong>odds ratio (OR)</strong> for that contrast. For a common outcome, such as early care in 75–80% of a hypothetical group, the OR can be farther from 1 than the corresponding <strong>prevalence ratio (PR)</strong>. Reading the OR as a PR can exaggerate the apparent change. Use <strong>modified Poisson regression with robust variance</strong> (<code>sandwich::vcovHC</code>) to estimate a PR. Average the predicted probabilities from <code>predict(..., type = "response")</code> under each coverage scenario and multiply their difference by 100 to report a percentage-point gap.</p>
       </details>
 
       <div class="interactive-box">
@@ -320,10 +318,8 @@
       </div>
 
       <details class="es-box">
-        <summary>Español: Clave Conceptual — Falacia Ecológica en Mapas Censales</summary>
-        <p>
-          La <strong>falacia ecológica</strong> ocurre cuando asumimos que una correlación observada a nivel de área geográfica (por ejemplo, tramo censal o condado) se cumple automáticamente para cada persona dentro de esa área. En tu HIA, los mapas del censo (ACS) sirven para ubicar <em>dónde</em> concentrar promotores de salud (CHWs) y traducción en el este de Portland, mientras que la inferencia causal individual proviene de estudios de cohorte o encuestas individuales (PRAMS, Swartz et al.).
-        </p>
+        <summary>The ecological fallacy in census maps</summary>
+        <p>The <strong>ecological fallacy</strong> occurs when we assume that an association observed across census tracts or counties also applies to individuals within them. In this HIA, American Community Survey maps can help identify where community health workers and language services might be useful in East Portland. To examine individual experiences, look for person-level evidence from cohort studies or surveys such as PRAMS. When reading studies such as Swartz et al., consider which causal conclusions the study design supports.</p>
       </details>
 
       <label class="done-check"><input type="checkbox" class="core-check" data-block="5" /> Mark Block 5 complete (15 min)</label>

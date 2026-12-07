@@ -37,4 +37,4 @@
   - Session 1 (Planned: 75m Core + 15m Bedtime Retrieval = 90m)
   - Session 2 (Planned: 75m Core + 15m Bedtime Retrieval = 90m)
   - Session 3 (Planned: 75m Core + 15m Bedtime Retrieval = 90m)
-  - **Total Planned Active Time:** 225m Core + 45m Retrieval = **270 minutes (4.5 hours)** · English primary + optional Spanish technical callouts.
+  - **Total Planned Active Time:** 225m Core + 45m Retrieval = **270 minutes (4.5 hours)** · English lessons and expandable technical explanations.
