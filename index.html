@@ -40,7 +40,18 @@
     .file-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; font-size: 0.9rem; }
     .file-item code { font-weight: 700; color: var(--primary); }
     .note-banner { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 0.95rem 1.15rem; border-radius: 6px; font-size: 0.92rem; margin-top: 1.75rem; }
-  </style>
+  
+.reader {border:1px solid var(--border);background:white;border-radius:10px;margin:.7rem 0;overflow-wrap:anywhere}
+.reader summary {padding:1rem 1.25rem;cursor:pointer;font-weight:650;color:var(--primary)}
+.reader summary:hover,.reader[open] summary {background:#e4efea;border-radius:10px}
+.reader article {padding:0 1.3rem 1rem;max-width:80ch;line-height:1.65}
+.reader article h3 {font: bold 1.25rem Georgia,serif;color:#144536;margin-top:1.7rem}
+.reader article a,main p a {color:#165b48;text-underline-offset:3px}
+.scroll {overflow:auto} .reader table {border-collapse:collapse;font-size:.92rem;min-width:625px}
+.reader td,.reader th {padding:.6rem;text-align:left;vertical-align:top;border:1px solid #ddd7cb}
+.reader th {background:#f2efe8}
+@media print {.reader:not([open]) {display:none}}
+</style>
 </head>
 <body>
   <main class="wrap">
@@ -111,18 +122,207 @@
       </article>
     </section>
 
-    <h2>Workspace Files &amp; Templates</h2>
-<p><a href="00_generate_synthetic_training_data.R">Data generator</a> · <a href="01_session2_applied_epi_pipeline.R">R analysis script</a> · <a href="synthetic_prams_ohp_multnomah.csv">Synthetic practice CSV</a> · <a href="SYNTHETIC_DATA_DICTIONARY.md">Data dictionary</a></p>
-<p>Learning records: <a href="0001-foundations-hia.md">Session 1</a> · <a href="0002-applied-epi-r.md">Session 2</a> · <a href="0003-policy-brief-me.md">Session 3</a></p>
-    <section class="file-list">
-      <div class="file-item"><a href="MISSION.md"><code>MISSION.md</code></a><br/>Corrected dual scope, geography tiers, &amp; Pace rubric placeholder.</div>
-      <div class="file-item"><a href="GLOSSARY.md"><code>GLOSSARY.md</code></a><br/>Corrected outcome coding, estimands, &amp; Jan 2027 definitions.</div>
-      <div class="file-item"><a href="RESOURCES.md"><code>RESOURCES.md</code></a><br/>Audited primary sources, DOIs, OHA FAQ, &amp; APAC/PPC docs.</div>
-      <div class="file-item"><code>learning-records/</code><br/>Blank completion templates (0001–0003) for learner verification.</div>
-      <div class="file-item"><a href="SHARE_AND_PRESENT.md"><code>SHARE_AND_PRESENT.md</code></a><br/>Offline sharing, demo outline, and disclosure notes.</div>
-    </section>
-
-    <div class="note-banner">
+    <h2>Study documents</h2><details class="reader"><summary>Mission</summary><article><p><strong>Student:</strong> Pace University MPH Candidate</p>
+<p><strong>Project Title:</strong> Does Health Coverage Translate Into Earlier Prenatal Care? — Portland, Oregon</p>
+<p><strong>Final Deliverable:</strong> Graduate-level Desktop Health Impact Assessment (HIA) featuring a <strong>one-page OHA/Multnomah County Executive Policy Brief</strong> + <strong>Technical Appendix</strong> + Reproducible R Training/Descriptive Scripts (APA 7)</p>
+<p><strong>Additional Pace Course Rubric Requirements:</strong> [UNCONFIRMED — INSERT COURSE-SPECIFIC PAGE LIMITS OR GRADING WEIGHTS ONCE PROVIDED]</p>
+<p><strong>Primary Policy Audience:</strong> Oregon Health Authority (OHA) &amp; Multnomah County Health Department</p>
+<p><strong>Secondary Stakeholders (Proposed Engagement):</strong> Health Share of Oregon, Portland-area FQHCs, OHSU, prenatal providers, midwives/doulas, CHWs, WIC, immigrant/refugee-serving CBOs, interpretation/NEMT partners, and birthing people.</p>
+<h3>1. Dual Research &amp; Policy Architecture</h3>
+<h3>Component 1 — Empirical Observational Analysis (Historical Baseline: 2019–Latest Final Data)</h3>
+<p><strong>Primary Research Question:</strong> Is early-pregnancy or pre-pregnancy health insurance coverage <strong>associated</strong> with initiating prenatal care during the first trimester (months 1–3) among pregnant individuals residing in <strong>Multnomah County, Oregon</strong> (using Oregon statewide as a descriptive benchmark, and labeling any City of Portland results separately)?</p>
+<p><strong>Exposure Alignment &amp; Measurement Guardrails:</strong></p>
+<p>Exposure must be aligned <strong>prior to or during the first prenatal visit window</strong> (pre-pregnancy or early-pregnancy insurance). <strong>Delivery payer</strong> on birth certificates must NOT be used as a proxy for early-pregnancy coverage.</p>
+<p>Strictly distinguish <strong>nativity</strong> (U.S.-born vs. foreign-born), <strong>legal/immigration status</strong>, and <strong>direct income vs. socioeconomic proxies</strong>.</p>
+<p><strong>Outcome Coding:</strong> First-trimester initiation = 1 (months 1–3 per source coding); later initiation (month 4+) or <strong>no prenatal care</strong> = 0 (<strong>no care is included in the known-timing denominator</strong>); missing/unknown timing is separated and audited independently. Keep <strong>Kotelchuck APNCU / Healthy People 2030 MICH-08</strong> analytically distinct from first-trimester initiation alone, and avoid citing unverified local percentages.</p>
+<p><strong>Data Access Reality:</strong> Public aggregate tables (CDC WONDER, OHA Vital Statistics, ACS, OHIS) support <strong>descriptive comparisons</strong> only. Individual-level Oregon PRAMS and Medicaid claims access is <strong>UNCONFIRMED</strong> (subject to DUA approval). Simulated R outputs are <strong>for statistical methods training ONLY</strong> and must never be reported as empirical findings.</p>
+<p><strong>Estimands &amp; Causal Hygiene:</strong> Explain <strong>Odds Ratios (OR)</strong> and <strong>Prevalence Ratios (PR)</strong> as distinct estimands (for a comparable common binary outcome, the OR is generally farther from the null than the PR). Avoid interpreting a mediator-adjusted regression coefficient as a causal &quot;direct effect&quot; without acknowledging strong sequential-ignorability / unmeasured mediator–outcome confounding assumptions.</p>
+<h3>Component 2 — Prospective Health Impact Assessment (2027–2029 Monitoring Horizon)</h3>
+<p><strong>Live Policy Decision Screened:</strong> Should OHA and Multnomah County add targeted <strong>prenatal continuity and navigation safeguards</strong> (<strong>Alternative B: Enhanced Implementation</strong>) to <strong>Routine Implementation (Alternative A)</strong> for the January 1, 2027 transition of <strong>Healthier Oregon members not already on Open Card</strong> from CCOs to OHP Open Card (FFS)?</p>
+<p><strong>Verified Policy Baseline &amp; Existing Supports (OHA, Sept.–Nov. 2026):</strong></p>
+<p>Per OHA&#x27;s HR1 FAQ (HR1-FAQ.pdf#page=29), all Healthier Oregon members <em>not already on Open Card</em> move to OHP Open Card on <strong>January 1, 2027</strong>. <strong>Covered OHP benefits continue unchanged, but providers may change.</strong></p>
+<p><strong>Existing OHA Transition Supports (Checked Before Defining Additions):</strong> OAR 410-141-3850 transition guidance already establishes CCO Tier-2 &quot;priority population&quot; identification and warm handoffs to <strong>Acentra Health</strong> (and CareOregon Tribal Care Coordination), <strong>NEMT</strong> 90-day advance scheduling and brokerage warm handoffs, OAR 410-120-0001 interpreter rules, 800-562-4620 Open Card Care Coordination, and OHPOpenCard.org. Alternative B specifically targets remaining gaps (e.g., undisclosed/newly pregnant members missed by pre-transition CCO lists, live Multnomah OB Open Card intake verification, embedded CHW/doula navigation, and Open Card FFS prenatal monitoring).</p>
+<p><strong>Distinction from Work-Rule &amp; Retroactive Coverage Enforcement (Federal-Changes.aspx):</strong> Work/activity rules (ages 19–64) formally begin January 1, 2027, <strong>phased in by application or renewal dates</strong> (reaching some members in 2028, with proof calendars starting in 2028), and <strong>exempt pregnant people</strong>. Separately, starting January 1, 2027, <strong>retroactive OHP coverage shortens</strong> from 3 months to <strong>1 month</strong> for most non-exempt adults 19–64 and <strong>up to 2 months</strong> for pregnant people, children, adults &gt;65, and disability-qualifying members.</p>
+<h3>2. HIA Rigor, Assessment Criteria &amp; Monitoring Standards</h3>
+<p><strong>6 HIA Stages:</strong> Screening, Scoping, Assessment, Recommendations, Reporting, Monitoring &amp; Evaluation.</p>
+<p><strong>SOPHIA MEPS Transparency:</strong> Stakeholder/community participation in this desktop MPH project is <strong>proposed</strong> (not conducted). All metric exclusions, data availability, and exact sources must be verified before calling any finding established.</p>
+<p><strong>7 Assessment Criteria (Routine vs. Enhanced):</strong> Direction · Magnitude · Severity · Likelihood · Distribution (Equity) · Uncertainty · Feasibility.</p>
+<p><strong>270-Minute Schedule (Unconfirmed Completion Until Logged by Learner):</strong></p>
+<p>Session 1 (Planned: 75m Core + 15m Bedtime Retrieval = 90m)</p>
+<p>Session 2 (Planned: 75m Core + 15m Bedtime Retrieval = 90m)</p>
+<p>Session 3 (Planned: 75m Core + 15m Bedtime Retrieval = 90m)</p>
+<p><strong>Total Planned Active Time:</strong> 225m Core + 45m Retrieval = <strong>270 minutes (4.5 hours)</strong> · English lessons and expandable technical explanations.</p></article></details><details class="reader"><summary>Glossary</summary><article><p>1. <strong>First-Trimester Prenatal Care Initiation (Primary Outcome):</strong> Care initiated in <strong>months 1–3</strong> of gestation per source birth-certificate/survey coding (1 = Months 1–3; 0 = Month 4+ or No Prenatal Care, <strong>including no care in the known-timing denominator</strong>). Records with missing/unknown timing are <strong>separated and audited independently</strong> rather than lumped into 0.</p>
+<p>2. <strong>Kotelchuck APNCU Index &amp; Healthy People 2030 MICH-08:</strong> Distinct from first-trimester initiation alone. APNCU combines initiation month and observed-to-expected ACOG visit ratio adjusted for gestational age; MICH-08 (80.5% national target; 75.0% in 2024) tracks APNCU &quot;Adequate + Adequate Plus.&quot;</p>
+<p>3. <strong>Surveillance Geography Tiers:</strong></p>
+<p><strong>Multnomah County residence:</strong> Primary county-level vital statistics and ACS surveillance unit.</p>
+<p><strong>Oregon statewide:</strong> Descriptive comparison benchmark.</p>
+<p><strong>City of Portland:</strong> Municipal boundary that does not perfectly match Multnomah County; any city-specific results must be labeled separately.</p>
+<p>4. <strong>Early-Pregnancy Insurance vs. Delivery Payer:</strong> Causal exposure must precede or coincide with the first-trimester visit window (pre-pregnancy or months 1–3). Birth-certificate <strong>delivery payer</strong> reflects payer at birth and introduces temporal ambiguity/reverse timing if treated as early-pregnancy coverage.</p>
+<p>5. <strong>Nativity vs. Legal/Immigration Status vs. Income Proxies:</strong> <em>Nativity</em> (U.S.-born vs. foreign-born) does not specify legal status (refugee, LPR, visa holder, undocumented). <em>Income proxies</em> (area poverty, maternal education, Medicaid eligibility) are distinct from direct household FPL measurement.</p>
+<p>6. <strong>Healthier Oregon → OHP Open Card Transition (Jan 1, 2027):</strong> State-funded program providing full OHP benefits regardless of immigration status. On Jan 1, 2027, Healthier Oregon members <strong>not already on Open Card</strong> move from CCOs to OHP Open Card (FFS). <strong>Covered benefits continue; providers and care coordination mechanisms may change</strong> (HR1-FAQ.pdf#page=29).</p>
+<p>7. <strong>HR1 Work/Activity Rules vs. Open Card Timing (Federal-Changes.aspx):</strong> Work/activity rules begin Jan 1, 2027 <strong>phased across 2027–2028 by application/renewal dates</strong> and <strong>exempt pregnant people</strong>, unlike the simultaneous Jan 1, 2027 CCO-to-Open-Card network shift. Retroactive coverage shortens Jan 1, 2027 to 1 month (most adults 19–64) and up to 2 months (pregnant people).</p>
+<p>8. <strong>Odds Ratio (OR) vs. Prevalence Ratio (PR):</strong> Different statistical <strong>estimands</strong> (odds ratio vs. probability ratio) with different non-collapsibility and scaling properties. For a comparable common binary outcome (~75%+ 1st-trimester initiation), the <strong>OR is generally farther from the null (1.0) than the PR</strong>.</p>
+<p>9. <strong>Mediator Adjustment vs. Causal Direct Effect:</strong> Adjusting a regression for a post-exposure mediator alters the coefficient, but <strong>must NOT be interpreted as a causal &quot;controlled/natural direct effect&quot;</strong> without unverifiable assumptions (no unmeasured mediator–outcome confounding and no exposure-induced mediator–outcome confounders).</p>
+<p>10. <strong>7 HIA Impact Criteria:</strong> <em>Direction</em> (beneficial/adverse/mixed), <em>Magnitude</em> (size of expected shift), <em>Severity</em> (clinical/social consequence), <em>Likelihood</em> (probability of occurring), <em>Distribution</em> (equity across subgroups), <em>Uncertainty</em> (evidence gaps/assumptions), and <em>Feasibility</em> (operational, fiscal, and statutory viability).</p></article></details><details class="reader"><summary>Resources</summary><article><p>AI Studio source registry. Check claims and linked primary sources before academic submission.</p>
+<p><strong>Citation Standard:</strong> APA 7th Edition</p>
+<p><strong>Verification Date:</strong> December 7, 2026</p>
+<p><strong>Strict Rule:</strong> Never cite the synthetic R training dataset as empirical evidence. Every empirical claim below is tagged by verification status.</p>
+<h3>1. Oregon Health Policy &amp; the January 1, 2027 Open Card Transition</h3>
+<p>1. <strong>Oregon Health Authority (OHA). (2026a).</strong> <em>Healthier Oregon members moving to OHP Open Card (Updated August 7, 2026)</em> &amp; <em>Federal changes to Oregon Health Plan (OHP): A quick reference guide for providers and clinic staff</em> [Fact sheets]. State of Oregon.</p>
+<p><strong>Direct URL:</strong> <a target="_blank" rel="noopener" href="https://OHP.Oregon.gov/HR1">https://OHP.Oregon.gov/HR1</a> | Provider lookup: <a target="_blank" rel="noopener" href="https://OHPOpenCard.org">https://OHPOpenCard.org</a></p>
+<p><strong>Key Verified Facts:</strong> Effective <strong>January 1, 2027</strong>, due to federal House Resolution 1 (HR1) and CMS guidance prohibiting state-funded programs like Healthier Oregon from operating through Medicaid Coordinated Care Organizations (CCOs), all ~100,000 Healthier Oregon members (~97,000 existing + ~5,000–7,000 non-citizen adults shifted into Healthier Oregon on October 1, 2026) transition from CCOs to <strong>OHP Open Card (fee-for-service)</strong>. Full OHP medical benefits and interpreter/translation services remain identical regardless of immigration status, <strong>but provider networks differ, CCO-only flexible funds do not transfer, and care coordination shifts from local CCO teams to Acentra Health / CareOregon Open Card support</strong>. Additionally, starting January 2027, HR1 shortens OHP retroactive coverage (from 3 months to 1–2 months) and phases in work/activity rules and 6-month renewals in 2027 (pregnant/postpartum individuals are exempt from work rules, though administrative churn remains a risk).</p>
+<p><strong>Status:</strong> VERIFIED (Official State Agency Documentation, 2026)</p>
+<p>2. <strong>Oregon Health Authority (OHA). (2024–2025).</strong> <em>Oregon Health Insurance Survey (OHIS): Coverage Dashboard &amp; Impact of Health Care Costs on People in Oregon, 2024</em> (News release Sept. 26, 2024; Report June 2025). State of Oregon.</p>
+<p><strong>Direct URL:</strong> <a target="_blank" rel="noopener" href="https://www.oregon.gov/oha/HPA/ANALYTICS/Pages/Oregon-Health-Insurance-Survey.aspx">https://www.oregon.gov/oha/HPA/ANALYTICS/Pages/Oregon-Health-Insurance-Survey.aspx</a> <em>(Verify exact landing page path via OHA Office of Health Analytics directory)</em></p>
+<p><strong>Key Verified Facts:</strong> Oregon achieved a record <strong>97% insured rate</strong> statewide in 2023/2024 (up &gt;11 percentage points since 2011). Yet in 2024, <strong>14.5% of Oregonians overall</strong> delayed or avoided health care due to cost—including <strong>49% of uninsured people</strong>, ~18% of individual-market enrollees, and <strong>nearly 17% of OHP members</strong> (even though OHP charges no premiums, deductibles, or copays for covered care).</p>
+<p><strong>Status:</strong> VERIFIED (Official State Survey Summary, 2024–2025) [VERIFY EXACT SUB-PAGE URL ON OREGON.GOV BEFORE FINAL SUBMISSION]</p>
+<h3>2. Maternal Health Benchmarks &amp; Vital Statistics (U.S., Oregon, Multnomah County)</h3>
+<p>3. <strong>Osterman, M. J. K., Hamilton, B. E., Martin, J. A., Driscoll, A. K., &amp; Valenzuela, C. P. (2025).</strong> Births: Final data for 2023. <em>National Vital Statistics Reports</em>, <em>74</em>(1), 1–102. Centers for Disease Control and Prevention, National Center for Health Statistics.</p>
+<p><strong>Direct DOI / URL:</strong> <a target="_blank" rel="noopener" href="https://doi.org/10.15620/cdc/175204">https://doi.org/10.15620/cdc/175204</a> | <a target="_blank" rel="noopener" href="https://www.cdc.gov/nchs/data/nvsr/nvsr74/nvsr74-1.pdf">https://www.cdc.gov/nchs/data/nvsr/nvsr74/nvsr74-1.pdf</a></p>
+<p><strong>Key Verified Facts:</strong> In 2023, there were <strong>3,596,017</strong> U.S. live births; prenatal care beginning in the first trimester declined to <strong>76.1%</strong> nationally; Medicaid served as the delivery payer for <strong>41.5%</strong> of births.</p>
+<p><strong>Status:</strong> VERIFIED (Federal Vital Statistics, 2025)</p>
+<p>4. <strong>U.S. Department of Health and Human Services, Office of Disease Prevention and Health Promotion. (2026).</strong> <em>Healthy People 2030: Increase the proportion of pregnant women who receive early and adequate prenatal care (MICH-08) — Data &amp; Methodology</em>.</p>
+<p><strong>Direct URL:</strong> <a target="_blank" rel="noopener" href="https://health.gov/healthypeople/objectives-and-data/browse-objectives/pregnancy-and-childbirth/increase-proportion-pregnant-women-who-receive-early-and-adequate-prenatal-care-mich-08">https://health.gov/healthypeople/objectives-and-data/browse-objectives/pregnancy-and-childbirth/increase-proportion-pregnant-women-who-receive-early-and-adequate-prenatal-care-mich-08</a></p>
+<p><strong>Key Verified Facts:</strong> National baseline = <strong>76.4%</strong> (2018); most recent data = <strong>75.0%</strong> (2024, status: <em>&quot;Getting worse&quot;</em>); national 2030 target = <strong>80.5%</strong>. Operationalized via Kotelchuck&#x27;s APNCU Index (&quot;Adequate&quot; + &quot;Intensive/Adequate Plus&quot;), which combines initiation month AND visit frequency—stricter than first-trimester initiation alone.</p>
+<p><strong>Status:</strong> VERIFIED (Official Federal Benchmark)</p>
+<p>5. <strong>Oregon Health Authority, Center for Health Statistics / Maternal and Child Health Section. (2023–2025).</strong> <em>2022 Final First Trimester Care by County of Residence, Oregon Resident Births</em> &amp; <em>HRSA Title V Maternal and Child Health Information System (Oregon 2024 Births Summary)</em>.</p>
+<p><strong>Direct URL (Annual Reports Index):</strong> <a target="_blank" rel="noopener" href="https://www.oregon.gov/oha/ph/birthdeathcertificates/vitalstatistics/annualreports/pages/index.aspx">https://www.oregon.gov/oha/ph/birthdeathcertificates/vitalstatistics/annualreports/pages/index.aspx</a></p>
+<p><strong>Key Verified Facts:</strong></p>
+<p><strong>Multnomah County (2022 Final):</strong> Out of <strong>7,382</strong> resident births, <strong>5,706</strong> (<strong>78.3%</strong>, excluding 90 missing/unknown) initiated prenatal care in the first trimester, and <strong>118</strong> (<strong>1.6%</strong>) received no prenatal care.</p>
+<p><strong>Oregon Statewide (2024):</strong> <strong>38,968</strong> resident births; <strong>80.1%</strong> initiated prenatal care in the first trimester and <strong>1.1%</strong> received no prenatal care. (March of Dimes 2026 Oregon Report Card reports <strong>83.1%</strong> early prenatal care in Oregon vs. <strong>76.3%</strong> U.S. average, noting Pacific Islander birthing people had the lowest rate in Oregon.)</p>
+<p><strong>Status:</strong> VERIFIED FOR 2022 MULTNOMAH &amp; 2024 STATEWIDE | [NEEDS VERIFICATION — EXTRACT 2023 &amp; 2024 FINAL MULTNOMAH COUNTY ROW &amp; STRATIFIED RACE/PAYER COUNTS IN SESSION 2]</p>
+<p><strong>Verification Search String:</strong> site:oregon.gov &quot;First trimester care by county of residence&quot; &quot;Multnomah&quot; 2023 OR 2024 and CDC WONDER Natality 2016-2024 Multnomah County OR prenatal care.</p>
+<p>6. <strong>Oregon Health Authority (OHA). (2025).</strong> <em>Prenatal and Postpartum Care (PPC, NQF 1517) — CCO Measure Specifications &amp; 2020–2023 Statewide CCO Trends</em>; <em>Oregon Pregnancy Risk Assessment Monitoring System (PRAMS)</em>.</p>
+<p><strong>Direct URL:</strong> <a target="_blank" rel="noopener" href="https://www.oregon.gov/oha/PH/HEALTHYPEOPLEFAMILIES/DATAREPORTS/PRAMS/Pages/index.aspx">https://www.oregon.gov/oha/PH/HEALTHYPEOPLEFAMILIES/DATAREPORTS/PRAMS/Pages/index.aspx</a> <em>(Verify exact 2021–2024 PRAMS frequency PDF link)</em></p>
+<p><strong>Key Verified Facts:</strong> Across Oregon CCOs, timely prenatal care (first trimester or within 42 days of Medicaid enrollment) hovered near <strong>80.7% (2020), 80.0% (2021), 79.9% (2022), and 80.5% (2023)</strong>. Note: CCO PPC only samples CCO-paid deliveries, excluding fee-for-service/Open Card deliveries—a critical measurement blind spot for the 2027 transition!</p>
+<p><strong>Status:</strong> VERIFIED (OHA CCO Specifications &amp; Summary) | [NEEDS VERIFICATION — EXTRACT OREGON PRAMS 2021–2023 MULTNOMAH/PORTLAND PRENATAL BARRIERS TABLE]</p>
+<p><strong>Verification Search String:</strong> site:oregon.gov &quot;Oregon PRAMS&quot; prenatal care barriers insurance 2021 OR 2022 OR 2023</p>
+<h3>3. Peer-Reviewed Empirical Studies (Oregon &amp; National Medicaid/Immigrant Care)</h3>
+<p>7. <strong>Swartz, J. J., Hainmueller, J., Lawrence, D., &amp; Rodriguez, M. I. (2017).</strong> Expanding prenatal care to unauthorized immigrant women and the effects on infant health. <em>Obstetrics &amp; Gynecology</em>, <em>130</em>(5), 938–945.</p>
+<p><strong>Direct DOI:</strong> <a target="_blank" rel="noopener" href="https://doi.org/10.1097/AOG.0000000000002275">https://doi.org/10.1097/AOG.0000000000002275</a> <em>(PMID: 29016491; PMCID: PMC5679477)</em></p>
+<p><strong>Key Verified Facts:</strong> Quasi-experimental difference-in-differences / triple-difference evaluation of Oregon&#x27;s county-staggered <strong>Emergency Medicaid Plus (CAWEM Plus)</strong> prenatal rollout (2008–2013; n = 213,746 total pregnancies). Expanding prenatal coverage yielded <strong>+7.20 prenatal visits</strong> (95% CI: 6.45–7.96), a <strong>28% increased rate</strong> of adequate prenatal care (95% CI: 26%–31%), <strong>+61%</strong> diabetes screening (95% CI: 56%–66%), and <strong>+74%</strong> fetal ultrasounds (95% CI: 72%–76%).</p>
+<p><strong>Status:</strong> VERIFIED (PubMed / Peer-Reviewed)</p>
+<p>8. <strong>Swartz, J. J., Hainmueller, J., Lawrence, D., &amp; Rodriguez, M. I. (2019).</strong> Oregon&#x27;s expansion of prenatal care improved utilization among immigrant women. <em>Maternal and Child Health Journal</em>, <em>23</em>(2), 173–182.</p>
+<p><strong>Direct DOI:</strong> <a target="_blank" rel="noopener" href="https://doi.org/10.1007/s10995-018-2611-1">https://doi.org/10.1007/s10995-018-2611-1</a> <em>(PMID: 30039326)</em></p>
+<p><strong>Key Verified Facts:</strong> Across 2003–2015 Oregon claims (35,182 Emergency Medicaid; 12,510 Emergency Medicaid Plus; 166,054 standard Medicaid), prenatal expansion improved care utilization, though severe maternal morbidity changes were null overall (<strong>0.05%</strong>, 95% CI: -0.29 to 0.39) and imprecise among high-risk pregnancies (<strong>2.20%</strong>, 95% CI: -0.47 to 4.88).</p>
+<p><strong>Status:</strong> VERIFIED (PubMed / Peer-Reviewed)</p>
+<p>9. <strong>Rodriguez, M. I., Kaufman, M., Lindner, S., Caughey, A. B., Lopez DeFede, A., &amp; McConnell, K. J. (2021).</strong> Association of expanded prenatal care coverage for immigrant women with postpartum contraception and short interpregnancy interval births. <em>JAMA Network Open</em>, <em>4</em>(8), e2118912.</p>
+<p><strong>Direct DOI:</strong> <a target="_blank" rel="noopener" href="https://doi.org/10.1001/jamanetworkopen.2021.18912">https://doi.org/10.1001/jamanetworkopen.2021.18912</a> <em>(PMID: 34338791)</em></p>
+<p><strong>Key Verified Facts:</strong> Difference-in-differences comparison of Oregon&#x27;s prenatal Emergency Medicaid expansion vs. South Carolina (2010–2016) demonstrated downstream reproductive continuity gains beyond delivery.</p>
+<p><strong>Status:</strong> VERIFIED (PubMed / Peer-Reviewed)</p>
+<p>10. <strong>Rodriguez, M. I., Martinez-Acevedo, A., Kaufman, M., Nacev, E. C., Mackiewicz-Seghete, K., &amp; McConnell, K. J. (2024).</strong> Diagnosis of perinatal mental health conditions following Medicaid expansion to include low-income immigrants. <em>JAMA Network Open</em>, <em>7</em>(2), e240062.</p>
+<p><strong>Direct DOI:</strong> <a target="_blank" rel="noopener" href="https://doi.org/10.1001/jamanetworkopen.2024.0062">https://doi.org/10.1001/jamanetworkopen.2024.0062</a></p>
+<p><strong>Key Verified Facts:</strong> Difference-in-differences analysis (2010–2020) comparing Oregon&#x27;s prenatal (2010–2013) and postpartum (2018) expansions with South Carolina found expanded immigrant coverage increased perinatal mental health diagnoses and receipt of therapy/medication, while highlighting persistent need for culturally responsive screening.</p>
+<p><strong>Status:</strong> VERIFIED (PubMed / Peer-Reviewed)</p>
+<p>11. <strong>Daw, J. R., Winkelman, T. N. A., Dalton, V. K., Kozhimannil, K. B., &amp; Admon, L. K. (2020).</strong> Medicaid expansion improved perinatal insurance continuity for low-income women. <em>Health Affairs</em>, <em>39</em>(9), 1531–1539.</p>
+<p><strong>Direct DOI:</strong> <a target="_blank" rel="noopener" href="https://doi.org/10.1377/hlthaff.2019.01835">https://doi.org/10.1377/hlthaff.2019.01835</a> <em>(PMID: 32897793)</em></p>
+<p><strong>Key Verified Facts:</strong> Using 2012–2017 PRAMS data across preconception, delivery, and postpartum, ACA Medicaid expansion yielded a <strong>10.1 percentage-point decrease</strong> in insurance-to-uninsurance churn (<strong>28% relative reduction</strong>), driven by <strong>+5.8 percentage points</strong> in continuous coverage and <strong>+4.2 percentage points</strong> in Medicaid–private plan switching.</p>
+<p><strong>Status:</strong> VERIFIED (PubMed / Peer-Reviewed)</p>
+<h3>4. Foundational Frameworks &amp; Measurement Standards</h3>
+<p>12. <strong>Kotelchuck, M. (1994).</strong> An evaluation of the Kessner Adequacy of Prenatal Care Index and a proposed Adequacy of Prenatal Care Utilization Index. <em>American Journal of Public Health</em>, <em>84</em>(9), 1414–1420.</p>
+<p><strong>Direct DOI:</strong> <a target="_blank" rel="noopener" href="https://doi.org/10.2105/AJPH.84.9.1414">https://doi.org/10.2105/AJPH.84.9.1414</a> <em>(PMID: 8092364; PMCID: PMC1615177)</em></p>
+<p><strong>Key Verified Facts:</strong> Defines the two-dimension APNCU Index (initiation month + observed-to-expected ACOG visit ratio adjusted for gestational age).</p>
+<p><strong>Status:</strong> VERIFIED (PubMed / Peer-Reviewed)</p>
+<p>13. <strong>Andersen, R. M. (1995).</strong> Revisiting the Behavioral Model and Access to Medical Care: Does it matter? <em>Journal of Health and Social Behavior</em>, <em>36</em>(1), 1–10.</p>
+<p><strong>Direct DOI:</strong> <a target="_blank" rel="noopener" href="https://doi.org/10.2307/2137284">https://doi.org/10.2307/2137284</a></p>
+<p><strong>Key Verified Facts:</strong> Establishes Predisposing, Enabling, and Need factors shaping realized vs. potential healthcare access.</p>
+<p><strong>Status:</strong> VERIFIED (Peer-Reviewed)</p>
+<p>14. <strong>Solar, O., &amp; Irwin, A. (2010).</strong> <em>A conceptual framework for action on the social determinants of health</em> (Social Determinants of Health Discussion Paper 2: Policy and Practice). World Health Organization.</p>
+<p><strong>Direct URL:</strong> <a target="_blank" rel="noopener" href="https://www.who.int/publications/i/item/9789241500852">https://www.who.int/publications/i/item/9789241500852</a> <em>(Verify direct WHO IRIS handle if citing PDF directly)</em></p>
+<p><strong>Key Verified Facts:</strong> Separates <em>structural determinants</em> (macroeconomic/social policies, governance, socioeconomic hierarchy) from <em>intermediary determinants</em> (material circumstances, behavioral/psychosocial factors, health system access).</p>
+<p><strong>Status:</strong> VERIFIED (Official WHO Publication)</p>
+<p>15. <strong>Whitehead, S., Dills, J., Bever, E., &amp; Lindberg, R. (2022).</strong> Updating the Minimum Elements and Practice Standards for HIA to reflect evolution in the field of practice. <em>Chronicles of Health Impact Assessment</em>, <em>6</em>(1). <em>(See also SOPHIA MEPS v3/2022 update at <a target="_blank" rel="noopener" href="https://hiasociety.org)">https://hiasociety.org)</a></em></p>
+<p><strong>Direct DOI:</strong> <a target="_blank" rel="noopener" href="https://doi.org/10.18060/25082">https://doi.org/10.18060/25082</a></p>
+<p><strong>Key Verified Facts:</strong> Documents SOPHIA&#x27;s Minimum Elements and Practice Standards (MEPS)—including equity integration and stakeholder engagement requirements (explaining why purely desk-based HIAs do not meet full participatory MEPS without explicit engagement remedies).</p>
+<p><strong>Status:</strong> VERIFIED (Peer-Reviewed HIA Journal)</p>
+<p>16. <strong>Course Text (Student-Provided):</strong> <em>The HIA Survival Field Guide</em> (6-stage HIA workflow: Screening, Scoping, Assessment, Recommendations, Reporting, Monitoring &amp; Evaluation).</p>
+<p><strong>Status:</strong> STUDENT COURSE SOURCE [INSERT FULL AUTHOR/PUBLISHER/EDITION CITATION FROM YOUR PACE SYLLABUS]</p>
+<h3>5. Session 2 Additions — 2024 Natality, ACS Spatial Baselines &amp; Regression Methods</h3>
+<p>17. <strong>Osterman, M. J. K., Hamilton, B. E., Martin, J. A., Driscoll, A. K., &amp; Valenzuela, C. P. (2026).</strong> Births: Final data for 2024. <em>National Vital Statistics Reports</em>, <em>75</em>(2). Centers for Disease Control and Prevention, National Center for Health Statistics.</p>
+<p><strong>Direct URL:</strong> <a target="_blank" rel="noopener" href="https://www.cdc.gov/nchs/products/nvsr.htm">https://www.cdc.gov/nchs/products/nvsr.htm</a> | Natality query tool: <a target="_blank" rel="noopener" href="https://wonder.cdc.gov/natality.html">https://wonder.cdc.gov/natality.html</a></p>
+<p><strong>Key Verified Facts:</strong> In 2024, U.S. first-trimester prenatal care declined further to <strong>75.5%</strong> (down 1% from <strong>76.1%</strong> in 2023 and the lowest rate since comparable 2016 data at 77.1%); late (3rd-trimester) or no prenatal care rose 4% to <strong>7.3%</strong> (from 7.0% in 2023); Medicaid paid for <strong>40.2%</strong> of deliveries while private insurance paid <strong>51.8%</strong>.</p>
+<p><strong>Status:</strong> VERIFIED (CDC/NCHS Final 2024 Report, June 9, 2026)</p>
+<p>18. <strong>U.S. Census Bureau. (2025–2026).</strong> <em>American Community Survey (ACS) 5-Year Estimates, 2020–2024 (Tables B05002, B05006, C16001, S2701): Multnomah County, Oregon &amp; Public Use Microdata Areas (PUMAs)</em>. U.S. Department of Commerce.</p>
+<p><strong>Direct URL:</strong> <a target="_blank" rel="noopener" href="https://data.census.gov">https://data.census.gov</a> <em>(API accessed directly via R tidycensus in Session 2)</em></p>
+<p><strong>Key Verified Context (via ACS 2024 5-yr profile):</strong> Multnomah County has ~<strong>104,459 foreign-born residents</strong> (<strong>13.0%</strong> vs. <strong>9.8%</strong> statewide in Oregon); <strong>45.3%</strong> of foreign-born residents speak English less than &quot;very well&quot; (top LEP needs: Spanish, Vietnamese, Russian/Slavic); <strong>12.0%</strong> of foreign-born residents are uninsured vs. <strong>4.7%</strong> of U.S.-born residents. Spatially, foreign-born share concentrates in East Portland (<strong>19.6%</strong>) and Gresham/Troutdale (<strong>17.2%</strong>) compared with North/Northeast Portland (<strong>6.7%–8.7%</strong>).</p>
+<p><strong>Status:</strong> VERIFIED SECONDARY ACS SUMMARY [VERIFY EXACT TRACT &amp; COUNTY COUNTS DIRECTLY VIA TIDYCENSUS / DATA.CENSUS.GOV IN SESSION 2 SCRIPT]</p>
+<p>19. <strong>Barros, A. J. D., &amp; Hirakata, V. N. (2003).</strong> Alternatives for logistic regression in cross-sectional studies: An empirical comparison of models that directly estimate the prevalence ratio. <em>BMC Medical Research Methodology</em>, <em>3</em>, 21.</p>
+<p><strong>Direct DOI:</strong> <a target="_blank" rel="noopener" href="https://doi.org/10.1186/1471-2288-3-21">https://doi.org/10.1186/1471-2288-3-21</a> <em>(PMID: 14567763; PMCID: PMC521200)</em></p>
+<p><strong>Key Verified Facts:</strong> Demonstrates mathematically and empirically that when an outcome is common (&gt;10%, such as ~75–80% first-trimester prenatal care), logistic Odds Ratios systematically overestimate the Prevalence Ratio; validates modified Poisson regression with robust (sandwich) variance and direct probability modeling as interpretable alternatives.</p>
+<p><strong>Status:</strong> VERIFIED (PubMed / Peer-Reviewed)</p>
+<h3>6. Session 3 Additions — Exact CDC 2024 Brief, OHA FAQ, Federal Changes &amp; M&amp;E Specifications</h3>
+<p>20. <strong>Osterman, M. J. K., &amp; Martin, J. A. (2026).</strong> <em>Changes in timing of prenatal care initiation: United States, 2021–2024</em> (NCHS Data Brief No. 550). National Center for Health Statistics.</p>
+<p><strong>Direct DOI:</strong> <a target="_blank" rel="noopener" href="https://doi.org/10.15620/cdc/174642">https://doi.org/10.15620/cdc/174642</a> <em>(PMID: 41801132; PMCID: PMC12989906)</em></p>
+<p><strong>Key Verified Facts:</strong> U.S. first-trimester prenatal care fell from <strong>78.3% (2021)</strong> to <strong>75.5% (2024)</strong> (2nd trimester rose 15.4% → 17.3%; late/no care rose 6.3% → 7.3%; declines steepest for NHPI 51.5% → 47.6%, Black 69.7% → 65.1%, and Hispanic 72.5% → 67.8%). Obstetric Estimate (OE) gestational age coding excludes not-stated timing from percentage denominators while including no prenatal care in known-timing denominators.</p>
+<p><strong>Status:</strong> VERIFIED (PubMed / CDC NCHS, Feb. 2026)</p>
+<p>21. <strong>Oregon Health Authority (OHA). (2026b, September 30).</strong> <em>Frequently asked questions about Oregon Health Plan (OHP) and federal changes (HR1-FAQ, pp. 29–30)</em> &amp; <em>OHP Work or Activity Rules and Federal Changes to Oregon Health Plan</em>.</p>
+<p><strong>Direct URLs:</strong> <a target="_blank" rel="noopener" href="https://www.oregon.gov/oha/HSD/OHP/Documents/HR1-FAQ.pdf#page=29">https://www.oregon.gov/oha/HSD/OHP/Documents/HR1-FAQ.pdf#page=29</a> | <a target="_blank" rel="noopener" href="https://www.oregon.gov/oha/HSD/OHP/Pages/Federal-Changes.aspx">https://www.oregon.gov/oha/HSD/OHP/Pages/Federal-Changes.aspx</a></p>
+<p><strong>Key Verified Facts:</strong> All Healthier Oregon members <strong>not already on Open Card</strong> move to OHP Open Card on <strong>January 1, 2027</strong>; covered benefits continue while providers may change; members receive guidance to verify Open Card acceptance, call 800-562-4620 (after Jan 1, 2027) or use OHPOpenCard.org. Work/activity rules start Jan 1, 2027 <strong>phased by application/renewal dates</strong> (some members in 2028) with <strong>pregnant people exempt</strong>; retroactive coverage shrinks Jan 1, 2027 to <strong>1 month</strong> (most non-exempt adults 19–64) and <strong>up to 2 months</strong> (pregnant people, children, &gt;65, disability).</p>
+<p><strong>Status:</strong> VERIFIED (Official OHA Member FAQ &amp; Federal Changes Page, Fall 2026)</p>
+<p>22. <strong>Oregon Health Authority (OHA). (2026c, Sept.–Oct.).</strong> <em>Care Coordination Data Guidance for the Healthier Oregon Transition (OAR 410-141-3850, Oct. 16, 2026)</em> &amp; <em>NEMT Access for Healthier Oregon Members (Sept. 29, 2026)</em>.</p>
+<p><strong>Direct Portal:</strong> <a target="_blank" rel="noopener" href="https://OHP.Oregon.gov/HR1">https://OHP.Oregon.gov/HR1</a> <em>(Verify direct PDF URLs on OHA HR1 provider guidance archive)</em></p>
+<p><strong>Key Verified Facts:</strong> OHA updated OAR 410-141-3850 effective Oct. 1, 2026, directing CCOs to identify a &quot;priority population&quot; subset (Tier 2) and execute warm handoffs to <strong>Acentra Health</strong> (Open Card Care Coordination) and Open Card <strong>NEMT brokerages</strong> (90-day advance scheduling preserved).</p>
+<p><strong>Status:</strong> VERIFIED (Official OHA Transition Memos, Sept.–Oct. 2026) [VERIFY DIRECT PDF LINKS ON OHP.OREGON.GOV/HR1]</p>
+<p>23. <strong>Oregon Health Authority (OHA). (2025, Dec. 31).</strong> <em>CCO Incentive Measure Specification Sheet for 2026 Measurement Year: Prenatal and Postpartum Care (PPC, CMIT #581 / NQF 1517)</em>.</p>
+<p><strong>Direct Portal:</strong> <a target="_blank" rel="noopener" href="https://www.oregon.gov/oha/HPA/ANALYTICS/Pages/CCO-Metrics.aspx">https://www.oregon.gov/oha/HPA/ANALYTICS/Pages/CCO-Metrics.aspx</a> <em>(Verify exact MY2026 PDF path)</em></p>
+<p><strong>Key Verified Facts:</strong> OHA follows HEDIS MY2026 hybrid specifications (MMIS/DSSURS + medical records); <strong>CCO sample frame includes only CCO-paid live-birth deliveries</strong> (explicitly excluding FFS-paid deliveries from CCO sampling).</p>
+<p><strong>Status:</strong> VERIFIED (OHA MY2025/MY2026 Specification Sheets)</p>
+<p>24. <strong>Oregon Health Authority (OHA), Office of Health Analytics. (2025–2026).</strong> <em>All Payer All Claims (APAC) Reporting Program — Birth Certificate Linkage with Center for Health Statistics (CHS) &amp; REALD Repository</em>.</p>
+<p><strong>Direct Portal:</strong> <a target="_blank" rel="noopener" href="https://www.oregon.gov/oha/HPA/ANALYTICS/Pages/All-Payer-All-Claims.aspx">https://www.oregon.gov/oha/HPA/ANALYTICS/Pages/All-Payer-All-Claims.aspx</a> <em>(Verify exact APAC Data Requests URL)</em></p>
+<p><strong>Key Verified Facts:</strong> OHA APAC maintains an established linkage pathway with CHS birth certificates (parent/child &amp; gestational/prenatal birth fields) and OHA&#x27;s REALD demographic repository (&gt;90% OHP member coverage), providing a feasible statutory/technical pathway to evaluate Open Card FFS prenatal timing subject to OHA internal/DUA capacity.</p>
+<p><strong>Status:</strong> VERIFIED PROGRAM CAPABILITY [FEASIBILITY &amp; TIMELINE FOR 2027–2029 MULTNOMAH FFS STRATIFICATION REQUIRES OHA CONFIRMATION]</p></article></details><details class="reader"><summary>Learning record 1 · Foundations</summary><article><p><strong>Status:</strong> [ ] Not Started | [ ] In Progress | [ ] Completed (Self-Logged)</p>
+<p><strong>Planned Time:</strong> 90 minutes (75 min Core + 15 min Before-Bedtime Retrieval)</p>
+<p><strong>Actual Time Completed:</strong> ____ min Core + ____ min Retrieval = ____ min</p>
+<p><strong>Date Completed:</strong> YYYY-MM-DD</p>
+<h3>Learner Self-Check Outputs (Complete After Session)</h3>
+<p><strong>Bedtime MCQ Score:</strong> ___ / 4</p>
+<p><strong>Flashcards Marked &quot;Shaky&quot; or &quot;Missed&quot;:</strong> ______________________________</p>
+<p><strong>Q5 Short Answer &amp; Hypothesis Draft Saved?</strong> [ ] Yes  [ ] No</p>
+<p><strong>Core Concepts Mastered vs. Muddy Points:</strong></p>
+<p><em>Mastered:</em> ________________________________________________________</p>
+<p><em>Revisit Before Session 2:</em> _________________________________________</p></article></details><details class="reader"><summary>Learning record 2 · Epidemiology and R</summary><article><p><strong>Status:</strong> [ ] Not Started | [ ] In Progress | [ ] Completed (Self-Logged)</p>
+<p><strong>Planned Time:</strong> 90 minutes (75 min Core + 15 min Before-Bedtime Retrieval)</p>
+<p><strong>Actual Time Completed:</strong> ____ min Core + ____ min Retrieval = ____ min</p>
+<p><strong>Date Completed:</strong> YYYY-MM-DD</p>
+<h3>Learner Self-Check Outputs (Complete After Session)</h3>
+<p><strong>R Scripts Executed in RStudio (00_generate... &amp; 01_session2...)?</strong> [ ] Yes  [ ] No</p>
+<p><strong>Note:</strong> All glm() / modified Poisson outputs from synthetic_prams_ohp_multnomah.csv are <strong>TRAINING ONLY</strong>.</p>
+<p><strong>Bedtime MCQ Score:</strong> ___ / 4</p>
+<p><strong>Flashcards Marked &quot;Shaky&quot; or &quot;Missed&quot;:</strong> ______________________________</p>
+<p><strong>Key R / Statistical Questions for Review:</strong></p>
+<p>____________________________________________________________________</p></article></details><details class="reader"><summary>Learning record 3 · Policy brief and monitoring</summary><article><p><strong>Status:</strong> [ ] Not Started | [ ] In Progress | [ ] Completed (Self-Logged)</p>
+<p><strong>Planned Time:</strong> 90 minutes (75 min Core + 15 min Before-Bedtime Retrieval)</p>
+<p><strong>Actual Time Completed:</strong> ____ min Core + ____ min Retrieval = ____ min</p>
+<p><strong>Cumulative Studio Total Logged:</strong> ____ / 270 planned minutes</p>
+<p><strong>Date Completed:</strong> YYYY-MM-DD</p>
+<h3>Learner Self-Check Outputs (Complete After Session)</h3>
+<p><strong>1-Page OHA/County Policy Brief Drafted?</strong> [ ] Yes  [ ] No</p>
+<p><strong>Pace Course Rubric Requirements Verified Against Syllabus?</strong> [ ] Confirmed  [ ] Still Unconfirmed</p>
+<p><strong>Bedtime MCQ Score:</strong> ___ / 4</p>
+<p><strong>Flashcards Marked &quot;Shaky&quot; or &quot;Missed&quot;:</strong> ______________________________</p>
+<p><strong>Q5 Teach-Back Defense Notes &amp; Remaining Project Gaps:</strong></p>
+<p>____________________________________________________________________</p></article></details><details class="reader"><summary>Share and present</summary><article><p>For offline sharing, send the ZIP. Recipients can extract it and open index.html. Follow your syllabus for AI-use disclosure.</p>
+<p>For a short demonstration, show the research question on the dashboard, the DAG in Session 1, the synthetic odds/prevalence ratio exercise in Session 2, and the alternatives matrix and proposed monitoring plan in Session 3. Report actual study time in the blank records. Verify citations and local estimates before submitting academic work.</p></article></details><details class="reader"><summary>Synthetic data dictionary</summary><article><p><strong>File:</strong> data/synthetic_prams_ohp_multnomah.csv (n = 1,800 simulated births; set.seed(20270101))</p>
+<p><strong>HARD GUARDRAIL:</strong> Every row carries SYNTHETIC_TRAINING_ONLY = TRUE. Simulated to reflect plausible Oregon PRAMS + OHP structures for statistical coding mastery ONLY. <strong>Never cite these numbers as real Portland, Multnomah County, or Oregon empirical findings.</strong></p>
+<div class="scroll"><table>
+<tr><th>Variable</th><th>Type / Coding</th><th>Epidemiological Role (Component 1 DAG)</th><th>Notes &amp; Traps</th></tr>
+<tr><td>record_id</td><td>Character (SYN_0001...)</td><td>Identifier</td><td>Synthetic row ID</td></tr>
+<tr><td>SYNTHETIC_TRAINING_ONLY</td><td>Logical (TRUE)</td><td>Data Firewall Flag</td><td>Prevents accidental reporting as real data</td></tr>
+<tr><td>maternal_age</td><td>Numeric (16–44 yrs)</td><td>Confounder</td><td>Continuous; also inspect nonlinear/binned forms</td></tr>
+<tr><td>race_ethnicity</td><td>Factor (NH_White, Hispanic_Latina, NH_Black, NH_Asian_PI, Multiracial_AIAN)</td><td>Structural Equity Stratum / Confounder Proxy</td><td>Captures structural racism &amp; access disparities, not biology</td></tr>
+<tr><td>foreign_born</td><td>Binary (1 = Foreign-born, 0 = U.S.-born)</td><td>Confounder (Nativity)</td><td>Distinct from legal/immigration status (immig_barrier_proxy)</td></tr>
+<tr><td>low_income_fpl</td><td>Binary (1 = ≤200% FPL, 0 = &gt;200% FPL)</td><td>Confounder</td><td>SES indicator</td></tr>
+<tr><td>edu_hs_or_less</td><td>Binary (1 = ≤HS/GED, 0 = &gt;HS)</td><td>Confounder</td><td>SES / health literacy proxy</td></tr>
+<tr><td>early_preg_insured</td><td>Binary (1 = Insured pre-pregnancy or Months 1–3, 0 = Uninsured in early pregnancy)</td><td><strong>Primary Exposure (X)</strong></td><td>Correctly precedes 1st-trimester initiation window</td></tr>
+<tr><td>early_ins_type</td><td>Factor (Private, OHP_CCO, Healthier_OR_OpenCard_Sim, Uninsured)</td><td>Sub-exposure Type</td><td>Tests whether coverage type differs</td></tr>
+<tr><td>delivery_payer_bc</td><td>Factor (Private, Medicaid_OHP, SelfPay_Other)</td><td><strong>Temporal Trap (Do NOT use as X!)</strong></td><td>Simulates uninsured early-pregnancy patients enrolling in OHP at Month 5–9</td></tr>
+<tr><td>lang_transit_barrier</td><td>Binary (1 = Severe LEP or &gt;45 min transit/childcare barrier, 0 = None/Minimal)</td><td><strong>Effect Modifier</strong></td><td>Attenuates the gain from having insurance</td></tr>
+<tr><td>clinic_wait_barrier</td><td>Binary (1 = Delayed &gt;3 wks for clinic/network acceptance, 0 = Timely slot)</td><td><strong>Mediator (Do NOT adjust for total effect!)</strong></td><td>Driven partly by insurance/network acceptance</td></tr>
+<tr><td>first_visit_month</td><td>Integer (1–9, 88 = No care, 99 = Unknown/Missing, NA)</td><td>Raw Initiation Timing</td><td>Must audit 99 and NA before binary recode!</td></tr>
+<tr><td>first_trimester_pnc</td><td>Derived in R (1 = Months 1–3, 0 = Months 4–9 or No care, NA = Unknown)</td><td><strong>Primary Outcome (Y)</strong></td><td>Computed cleanly in 01_session2_applied_epi_pipeline.R</td></tr>
+<tr><td>parity_multiparous</td><td>Binary (1 = ≥1 prior birth, 0 = Nulliparous)</td><td>Covariate</td><td>Included for descriptive completeness</td></tr>
+<tr><td>preterm_birth</td><td>Binary (1 = &lt;37 weeks, 0 = ≥37 weeks)</td><td>Downstream Perinatal Outcome</td><td>Downstream consequence (never adjust when modeling PNC!)</td></tr>
+</table></div></article></details><h2>Download practice files</h2><p><a download href="00_generate_synthetic_training_data.R">Data generator (.R)</a> &nbsp; · &nbsp; <a download href="01_session2_applied_epi_pipeline.R">Analysis script (.R)</a> &nbsp; · &nbsp; <a download href="synthetic_prams_ohp_multnomah.csv">Synthetic data (.csv)</a></p><div class="note-banner">
       <strong>Methodological Guardrails:</strong> Simulated R outputs are for coding training ONLY; individual-level PRAMS/claims access and Pace rubric extras remain unconfirmed; stakeholder engagement in this desktop HIA is proposed, not conducted.
     </div>
   </main>
